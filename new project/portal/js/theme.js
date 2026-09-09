@@ -1,0 +1,1 @@
+(function(){const dark=localStorage.getItem("aec_theme")==="dark";if(dark){document.body.classList.add("aec-dark");document.body.classList.add("dark-dashboard");}window.addEventListener("storage",e=>{if(e.key==="aec_theme"){const on=e.newValue==="dark";document.body.classList.toggle("aec-dark",on);document.body.classList.toggle("dark-dashboard",on)}})})();

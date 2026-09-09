@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   ANDROMEDA ESHS Academy | Admin Dashboard
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/colors.css" rel="stylesheet"/>
+  <link href="../css/animations.css" rel="stylesheet"/>
+  <style>
+   /* =========================================
+   ADMIN DASHBOARD
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Poppins, sans-serif;
+
+    background: #f5f7fb;
+
+    color: #071D49;
+
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.admin-topbar {
+
+    height: 70px;
+
+    background: #071D49;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+}
+
+
+.admin-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.admin-brand img {
+
+    width: 42px;
+
+    height: 42px;
+
+    object-fit: contain;
+
+}
+
+
+.admin-brand strong {
+
+    font-size: 15px;
+
+}
+
+
+.admin-brand span {
+
+    display: block;
+
+    font-size: 9px;
+
+    color: #D4AF37;
+
+    letter-spacing: 1px;
+
+}
+
+
+.admin-user {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 11px;
+
+}
+
+
+.admin-avatar {
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: 50%;
+
+    background: #D4AF37;
+
+    color: #071D49;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.admin-layout {
+
+    display: flex;
+
+    min-height: calc(100vh - 70px);
+
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-sidebar {
+
+    width: 230px;
+
+    background: white;
+
+    border-right: 1px solid #e9ecf2;
+
+    padding: 25px 15px;
+
+}
+
+
+.admin-sidebar-title {
+
+    font-size: 9px;
+
+    text-transform: uppercase;
+
+    color: #8991a2;
+
+    letter-spacing: 1px;
+
+    padding: 0 12px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.admin-nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.admin-nav button {
+
+    border: 0;
+
+    background: transparent;
+
+    text-align: left;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    color: #596273;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+
+.admin-nav button svg {
+
+    width: 17px;
+
+    height: 17px;
+
+    stroke-width: 2;
+
+    flex-shrink: 0;
+
+}
+
+
+.admin-nav button:hover,
+.admin-nav button.active {
+
+    background: #eef2f9;
+
+    color: #071D49;
+
+    font-weight: 600;
+
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.admin-content {
+
+    flex: 1;
+
+    padding: 35px;
+
+    overflow-x: auto;
+
+}
+
+
+.admin-heading {
+
+    margin-bottom: 30px;
+
+}
+
+
+.admin-heading h1 {
+
+    margin: 0 0 5px;
+
+    font-size: 24px;
+
+}
+
+
+.admin-heading p {
+
+    margin: 0;
+
+    color: #8991a2;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   STAT CARDS
+========================================= */
+
+.admin-stats {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.admin-stat {
+
+    background: white;
+
+    border: 1px solid #e9ecf2;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+}
+
+
+.admin-stat-label {
+
+    font-size: 10px;
+
+    color: #8991a2;
+
+}
+
+
+.admin-stat-value {
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    color: #071D49;
+
+    margin-top: 6px;
+
+}
+
+
+/* =========================================
+   COURSE MANAGEMENT
+========================================= */
+
+.management-card {
+
+    background: white;
+
+    border: 1px solid #e9ecf2;
+
+    border-radius: 17px;
+
+    padding: 25px;
+
+}
+
+
+.management-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+}
+
+
+.management-header h2 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+}
+
+
+.add-course-btn {
+
+    border: 0;
+
+    background: #071D49;
+
+    color: white;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.add-course-btn:hover {
+
+    background: #0B2C6B;
+
+}
+
+
+/* =========================================
+   COURSE LIST
+========================================= */
+
+#adminCourses {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.admin-course {
+
+    border: 1px solid #e9ecf2;
+
+    border-radius: 13px;
+
+    padding: 18px;
+
+}
+
+
+.admin-course h3 {
+
+    margin: 0 0 6px;
+
+    font-size: 14px;
+
+}
+
+
+.admin-course p {
+
+    margin: 0 0 12px;
+
+    color: #8991a2;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+}
+
+
+.admin-course-category {
+
+    display: inline-block;
+
+    font-size: 8px;
+
+    color: #D4AF37;
+
+    text-transform: uppercase;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.admin-empty {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 45px;
+
+    color: #8991a2;
+
+}
+
+
+.admin-empty-icon {
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .admin-sidebar {
+
+        width: 190px;
+
+    }
+
+    .admin-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #adminCourses {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .admin-sidebar {
+
+        display: none;
+
+    }
+
+    .admin-content {
+
+        padding: 20px;
+
+    }
+
+    .admin-topbar {
+
+        padding: 0 15px;
+
+    }
+
+}
+/* ==========================================
+   COURSE MODAL
+========================================== */
+
+.course-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(7, 29, 73, 0.48);
+
+    backdrop-filter: blur(6px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    z-index: 2000;
+
+}
+
+
+.course-modal.show {
+
+    display: flex;
+
+}
+
+
+/* ==========================================
+   MODAL CARD
+========================================== */
+
+.course-modal-card {
+
+    width: min(900px, 100%);
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.2);
+
+}
+
+
+/* ==========================================
+   MODAL HEADER
+========================================== */
+
+.course-modal-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    padding: 28px 30px;
+
+    background: #071D49;
+
+    color: white;
+
+}
+
+
+.course-modal-label {
+
+    display: block;
+
+    color: #D4AF37;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.course-modal-header h2 {
+
+    margin: 0;
+
+    font-size: 21px;
+
+}
+
+
+.course-modal-header p {
+
+    margin: 6px 0 0;
+
+    color: #cbd3e2;
+
+    font-size: 10px;
+
+}
+
+
+.course-close-btn {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.course-close-btn:hover {
+
+    background: rgba(255,255,255,0.2);
+
+}
+
+
+/* ==========================================
+   FORM BODY
+========================================== */
+
+.course-form-body {
+
+    padding: 30px;
+
+}
+
+
+.course-form-section {
+
+    padding-bottom: 28px;
+
+    margin-bottom: 28px;
+
+    border-bottom: 1px solid #edf0f5;
+
+}
+
+
+.course-section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.course-section-title svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    color: #D4AF37;
+
+}
+
+
+.course-section-title h3 {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    color: #071D49;
+
+}
+
+
+.course-help-text {
+
+    color: #8991a2;
+
+    font-size: 10px;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.course-form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 16px;
+
+}
+
+
+.course-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.course-field.full {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.course-field label {
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    color: #071D49;
+
+}
+
+
+.course-field input,
+.course-field select,
+.course-field textarea {
+
+    width: 100%;
+
+    border: 1px solid #e1e5ed;
+
+    border-radius: 10px;
+
+    padding: 11px 12px;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    color: #071D49;
+
+    background: #fbfcfe;
+
+    outline: none;
+
+}
+
+
+.course-field textarea {
+
+    resize: vertical;
+
+    line-height: 1.6;
+
+}
+
+
+.course-field input:focus,
+.course-field select:focus,
+.course-field textarea:focus {
+
+    border-color: #071D49;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px rgba(7,29,73,0.06);
+
+}
+
+
+/* ==========================================
+   ADD MODULE
+========================================== */
+
+.add-module-btn {
+
+    border: 1px dashed #cfd5e0;
+
+    background: #f8f9fc;
+
+    color: #071D49;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.add-module-btn svg {
+
+    width: 15px;
+
+    height: 15px;
+
+}
+
+
+.add-module-btn:hover {
+
+    background: #eef2f9;
+
+    border-color: #071D49;
+
+}
+
+
+/* ==========================================
+   COURSE ACTIONS
+========================================== */
+
+.course-form-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+}
+
+
+.course-cancel-btn,
+.course-save-btn {
+
+    border: 0;
+
+    border-radius: 9px;
+
+    padding: 11px 18px;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.course-cancel-btn {
+
+    background: #eef0f4;
+
+    color: #596273;
+
+}
+
+
+.course-save-btn {
+
+    background: #071D49;
+
+    color: white;
+
+}
+
+
+.course-save-btn:hover {
+
+    background: #0B2C6B;
+
+}
+
+
+.course-save-btn svg {
+
+    width: 15px;
+
+    height: 15px;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .course-modal {
+
+        padding: 10px;
+
+    }
+
+
+    .course-modal-card {
+
+        max-height: 96vh;
+
+        border-radius: 16px;
+
+    }
+
+
+    .course-modal-header {
+
+        padding: 22px;
+
+    }
+
+
+    .course-form-body {
+
+        padding: 22px;
+
+    }
+
+
+    .course-form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .course-field.full {
+
+        grid-column: auto;
+
+    }
+
+
+    .course-form-actions {
+
+        flex-direction: column-reverse;
+
+    }
+
+
+    .course-cancel-btn,
+    .course-save-btn {
+
+        justify-content: center;
+
+    }
+
+}
+/* ==========================================
+   LEARNING MATERIAL
+========================================== */
+
+.learning-material-box {
+
+    border: 1px solid #e4e8ef;
+
+    border-radius: 13px;
+
+    padding: 18px;
+
+    background: #fafbfd;
+
+}
+
+
+.learning-material-heading {
+
+    margin-bottom: 16px;
+
+}
+
+
+.learning-material-heading strong {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #071D49;
+
+}
+
+
+.learning-material-heading p {
+
+    margin: 4px 0 0;
+
+    font-size: 9px;
+
+    color: #8991a2;
+
+}
+
+
+/* ==========================================
+   DOCUMENT UPLOAD
+========================================== */
+
+.document-upload-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px;
+
+    border: 1px dashed #cfd6e2;
+
+    border-radius: 11px;
+
+    background: white;
+
+}
+
+
+.document-upload-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 10px;
+
+    background: #eef2f9;
+
+    color: #071D49;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+.document-upload-icon svg {
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+
+.document-upload-info {
+
+    flex: 1;
+
+}
+
+
+.document-upload-info strong {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: #071D49;
+
+}
+
+
+.document-upload-info p {
+
+    margin: 4px 0 0;
+
+    font-size: 8px;
+
+    color: #8991a2;
+
+}
+
+
+.document-upload-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 9px 13px;
+
+    border-radius: 8px;
+
+    background: #071D49;
+
+    color: white;
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+
+.document-upload-btn:hover {
+
+    background: #0B2C6B;
+
+}
+
+
+.document-upload-btn svg {
+
+    width: 13px;
+
+    height: 13px;
+
+}
+
+
+/* ==========================================
+   SELECTED DOCUMENT
+========================================== */
+
+.selected-document {
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 10px;
+
+    padding: 11px;
+
+    background: #f2f6ff;
+
+    border: 1px solid #dce5f7;
+
+    border-radius: 9px;
+
+}
+
+
+.selected-document-icon {
+
+    width: 32px;
+
+    height: 32px;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color: #071D49;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.selected-document-icon svg {
+
+    width: 15px;
+
+    height: 15px;
+
+}
+
+
+.selected-document-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.selected-document-name {
+
+    display: block;
+
+    font-size: 9px;
+
+    color: #071D49;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+.selected-document-info span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 8px;
+
+    color: #8991a2;
+
+}
+
+
+.remove-document-btn {
+
+    width: 28px;
+
+    height: 28px;
+
+    border: 0;
+
+    border-radius: 7px;
+
+    background: #f8eaea;
+
+    color: #c94b4b;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+}
+
+
+.remove-document-btn svg {
+
+    width: 14px;
+
+    height: 14px;
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .document-upload-area {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+    .document-upload-btn {
+
+        width: 100%;
+
+        justify-content: center;
+
+    }
+
+}
+  </style>
+  <script src="https://unpkg.com/lucide@latest">
+  </script>
+  <style>
+   .admin-content{overflow-x:hidden}.admin-sidebar{position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}.admin-nav button{transition:.2s}.admin-nav button:hover{transform:translateX(2px)}.admin-course{transition:.2s}.admin-course:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(7,29,73,.08)}@media(max-width:850px){.admin-layout{display:block}.admin-sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid #e9ecf2;padding:10px;overflow:auto}.admin-nav{flex-direction:row;overflow-x:auto}.admin-nav button{white-space:nowrap}.admin-content{padding:15px!important}.admin-stats{grid-template-columns:1fr!important}.admin-topbar{padding:0 14px!important}.admin-user small{display:none!important}}
+  </style>
+ </head>
+ <body>
+  <!-- =====================================
+     TOPBAR
+===================================== -->
+  <header class="admin-topbar">
+   <div class="admin-brand">
+    <img alt="ANDROMEDA" src="../logos/academy-logo.png"/>
+    <div>
+     <strong>
+      ANDROMEDA ESHS
+     </strong>
+     <span>
+      ACADEMY ADMIN
+     </span>
+    </div>
+   </div>
+   <div class="admin-user" style="display:flex;align-items:center;gap:12px;"><button id="adminNotificationBtn" type="button" title="Notifications" style="position:relative;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:14px;">♢<span id="adminNotificationBadge" style="position:absolute;right:-4px;top:-5px;min-width:16px;height:16px;border-radius:99px;background:#D4AF37;color:#071D49;font-size:8px;font-weight:900;display:grid;place-items:center;">0</span></button>
+    <div style="text-align:right;">
+     <span id="adminUserName" style="display:block;">
+      Administrator
+     </span>
+     <small id="adminUserEmail" style="display:block;font-size:8px;opacity:.75;">
+      Admin account
+     </small>
+    </div>
+    <div class="admin-avatar">
+     A
+    </div>
+    <button id="adminLogoutBtn" style="
+                border:1px solid rgba(255,255,255,.25);
+                background:rgba(255,255,255,.08);
+                color:#fff;
+                padding:8px 11px;
+                border-radius:7px;
+                cursor:pointer;
+                font-family:inherit;
+                font-size:8px;
+            " type="button">
+     Logout
+    </button>
+   </div>
+  </header>
+  <!-- =====================================
+     MAIN LAYOUT
+===================================== -->
+  <div class="admin-layout">
+   <!-- SIDEBAR -->
+   <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">
+     Administration
+    </div>
+    <nav class="admin-nav">
+     <button class="active" id="dashboardNavBtn" type="button">
+      <i data-lucide="layout-dashboard">
+      </i>
+      <span>
+       Dashboard
+      </span>
+     </button>
+     <button id="coursesNavBtn" type="button">
+      <i data-lucide="book-open">
+      </i>
+      <span>
+       Courses
+      </span>
+     </button>
+     <button id="studentsNavBtn" type="button">
+      <i data-lucide="users">
+      </i>
+      <span>
+       Students
+      </span>
+     </button>
+     <button id="paymentsNavBtn" type="button">
+      <i data-lucide="credit-card">
+      </i>
+      <span>
+       Payments
+      </span>
+     </button>
+     <button id="assessmentsNavBtn" type="button">
+      <i data-lucide="clipboard-check">
+      </i>
+      <span>
+       Assessments
+      </span>
+     </button>
+     <button id="certificatesNavBtn" type="button">
+      <i data-lucide="award">
+      </i>
+      <span>
+       Certificates
+      </span>
+     </button>
+     <button id="vacanciesNavBtn" type="button">
+      <i data-lucide="briefcase-business">
+      </i>
+      <span>
+       Vacancies
+      </span>
+     </button>
+     <button id="settingsNavBtn" type="button">
+      <i data-lucide="settings">
+      </i>
+      <span>
+       Settings
+      </span>
+     </button>
+    </nav>
+   </aside>
+   <!-- CONTENT -->
+   <main class="admin-content">
+    <div class="admin-heading">
+     <h1>
+      Admin Dashboard
+     </h1>
+     <p>
+      Manage the ANDROMEDA ESHS Academy learning platform.
+     </p>
+    </div>
+    <!-- STATISTICS -->
+    <section class="admin-stats">
+     <div class="admin-stat">
+      <div class="admin-stat-label">
+       Total Students
+      </div>
+      <div class="admin-stat-value" id="totalStudents">
+       0
+      </div>
+     </div>
+     <div class="admin-stat">
+      <div class="admin-stat-label">
+       Total Courses
+      </div>
+      <div class="admin-stat-value" id="totalCourses">
+       0
+      </div>
+     </div>
+     <div class="admin-stat">
+      <div class="admin-stat-label">
+       Pending Payments
+      </div>
+      <div class="admin-stat-value" id="pendingPayments">
+       0
+      </div>
+     </div>
+    </section>
+    <!-- COURSE MANAGEMENT -->
+    <section class="management-card">
+     <div class="management-header">
+      <h2>
+       Course Management
+      </h2>
+      <button class="add-course-btn" id="addCourseBtn">
+       + Add Course
+      </button>
+     </div>
+     <div id="adminCourses">
+      <div class="admin-empty">
+       <div class="admin-empty-icon">
+        📚
+       </div>
+       <div>
+        Loading courses...
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- ==========================================
+     CERTIFICATE SAMPLES
+========================================== -->
+    <!-- ==========================================
+     ADD COURSE PANEL
+========================================== -->
+    <div class="course-modal" id="courseModal">
+     <div class="course-modal-card">
+      <!-- HEADER -->
+      <div class="course-modal-header">
+       <div>
+        <span class="course-modal-label">
+         COURSE MANAGEMENT
+        </span>
+        <h2>
+         Add New Course
+        </h2>
+        <p>
+         Create a course and prepare its learning content.
+        </p>
+       </div>
+       <button aria-label="Close" class="course-close-btn" id="closeCourseModal" type="button">
+        <i data-lucide="x">
+        </i>
+       </button>
+      </div>
+      <!-- FORM -->
+      <form id="courseForm">
+       <div class="course-form-body">
+        <!-- COURSE INFORMATION -->
+        <div class="course-form-section">
+         <div class="course-section-title">
+          <i data-lucide="book-open">
+          </i>
+          <h3>
+           Course Information
+          </h3>
+         </div>
+         <div class="course-form-grid">
+          <div class="course-field full">
+           <label for="courseTitle">
+            Course Title
+           </label>
+           <input id="courseTitle" placeholder="e.g. Occupational Safety and Health" required="" type="text"/>
+          </div>
+          <div class="course-field">
+           <label for="courseCategory">
+            Category
+           </label>
+           <select id="courseCategory" required="">
+            <option value="">
+             Select Category
+            </option>
+            <option>
+             Environmental Services
+            </option>
+            <option>
+             Occupational Safety &amp; Health
+            </option>
+            <option>
+             ESG &amp; Sustainability
+            </option>
+            <option>
+             Social Management
+            </option>
+            <option>
+             Quality Management
+            </option>
+            <option>
+             Project Management
+            </option>
+           </select>
+          </div>
+          <div class="course-field">
+           <label for="courseLevel">
+            Course Level
+           </label>
+           <select id="courseLevel" required="">
+            <option value="">
+             Select Level
+            </option>
+            <option>
+             Beginner
+            </option>
+            <option>
+             Intermediate
+            </option>
+            <option>
+             Advanced
+            </option>
+           </select>
+          </div>
+          <div class="course-field">
+           <label for="courseDuration">
+            Duration
+           </label>
+           <input id="courseDuration" placeholder="e.g. 6 Weeks" type="text"/>
+          </div>
+          <div class="course-field">
+           <label for="courseCode">
+            Course Code
+           </label>
+           <input id="courseCode" placeholder="e.g. ESHS-001" type="text"/>
+           <div class="course-field">
+            <label for="courseAcademyCode">
+             Academy Certificate Code
+            </label>
+            <input id="courseAcademyCode" placeholder="e.g. AEA-OSH-001" type="text"/>
+           </div>
+           <div class="course-field">
+            <label for="courseConsultCode">
+             Consult Code
+            </label>
+            <input id="courseConsultCode" placeholder="e.g. AEC-OSH-001" type="text"/>
+           </div>
+           <div class="course-field">
+            <label for="coursePrice">
+             Course Price (MWK)
+            </label>
+            <input id="coursePrice" min="0" placeholder="e.g. 30000" step="1" type="number"/>
+           </div>
+           <div class="course-field full">
+            <label for="certificateTemplate">
+             Certificate Design Template (PNG/JPG)
+            </label>
+            <input accept="image/png,image/jpeg" id="certificateTemplate" type="file"/>
+            <small style="font-size:8px;color:#8991a2">
+             Upload the designer's certificate background when it is ready. The system keeps student details dynamic.
+            </small>
+           </div>
+          </div>
+          <div class="course-field full">
+           <label for="courseCoverUrl">
+            Course Cover Page / Cover Image URL
+           </label>
+           <input id="courseCoverUrl" placeholder="https://..." type="url"/>
+           <small style="font-size:8px;color:#8991a2">Add the cover image URL used on the Academy course page.</small>
+          </div>
+          <div class="course-field full">
+           <label for="courseDescription">
+            Course Description
+           </label>
+           <textarea id="courseDescription" placeholder="Describe what students will learn in this course..." required="" rows="5"></textarea>
+          </div>
+         </div>
+        </div>
+        <!-- COURSE STRUCTURE -->
+        <div class="course-form-section">
+         <div class="course-section-title">
+          <i data-lucide="layers-3">
+          </i>
+          <h3>
+           Course Structure
+          </h3>
+         </div>
+         <p class="course-help-text">
+          Your course can contain six learning modules.
+                        Each module can have learning material,
+                        YouTube videos and a quiz.
+         </p>
+         <div id="courseModules">
+          <!-- MODULES WILL BE ADDED HERE -->
+         </div>
+         <button class="add-module-btn" id="addModuleBtn" type="button">
+          <i data-lucide="plus">
+          </i>
+          Add Module
+         </button>
+        </div>
+        <!-- COURSE ACTIONS -->
+        <div class="course-form-actions">
+         <button class="course-cancel-btn" id="cancelCourseBtn" type="button">
+          Cancel
+         </button>
+         <button class="course-save-btn" type="submit">
+          <i data-lucide="save">
+          </i>
+          Save Course
+         </button>
+        </div>
+       </div>
+      </form>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script src="admin.js" type="module">
+  </script>
+ </body>
+</html>

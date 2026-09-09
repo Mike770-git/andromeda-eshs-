@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard | ANDROMEDA ESHS ACADEMY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/colors.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="dashboard">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="../logos/academy-logo.png" alt="ANDROMEDA ESHS ACADEMY">
+    <div class="sidebar-logo-text">ANDROMEDA<span>ESHS ACADEMY</span></div>
+  </div>
+  <nav class="sidebar-nav" aria-label="Student navigation">
+    <div class="nav-title">Main Menu</div>
+    <a class="nav-link active" data-nav="dashboard" href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 0 1 3 19.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span>Dashboard</span></a>
+    <a class="nav-link" data-nav="courses" href="learning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v14M8 7h8M8 11h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>My Courses</span></a>
+    <a class="nav-link" data-nav="assessments" href="learning.html#assessments"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-8M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Assessments</span></a>
+    <a class="nav-link" data-nav="certificates" href="certificate.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v14H7zM9.5 17 8 21l4-2 4 2-1.5-4M10 7h4M10 10h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Certificates</span></a>
+    <a class="nav-link" data-nav="payments" href="payments.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Payments</span></a>
+    <div class="nav-title">Account</div>
+    <a class="nav-link" data-nav="profile" href="profile.html"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.3 3.1-5 7-5s6.2 1.7 7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>My Profile</span></a>
+    <a class="nav-link" data-nav="settings" href="profile.html#settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zM19.4 13.5l1.2.9-1.7 3-1.4-.5a7.5 7.5 0 0 1-1.8 1l-.2 1.5h-3.5l-.2-1.5a7.5 7.5 0 0 1-1.8-1l-1.4.5-1.7-3 1.2-.9a7 7 0 0 1 0-2.1l-1.2-.9 1.7-3 1.4.5a7.5 7.5 0 0 1 1.8-1l.2-1.5h3.5l.2 1.5a7.5 7.5 0 0 1 1.8 1l1.4-.5 1.7 3-1.2.9a7 7 0 0 1 0 2.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>Settings</span></a>
+  </nav>
+  <div class="sidebar-bottom"><a class="nav-link logout-link" href="#" id="logoutBtn"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Logout</span></a></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu"><span></span><span></span><span></span></button><div></div><div class="topbar-right"><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="notification-badge" id="notificationBadge">0</span></button><a class="profile-mini" href="profile.html" aria-label="Open profile"><div class="profile-mini-avatar" id="profileAvatar">S</div><div class="profile-mini-info"><div class="profile-mini-name" id="topbarName">Student</div><div class="profile-mini-role">Student</div></div></a></div></header>
+<div class="page-content">
+<section class="welcome-card"><div class="welcome-content"><div class="welcome-label" id="welcomeLabel">YOUR LEARNING JOURNEY STARTS HERE</div><h1 id="welcomeTitle" class="welcome-title">Welcome back</h1><p id="welcomeMessage" class="welcome-message">Continue your professional learning journey, track your progress and access the courses, assessments and certificates available to you.</p><a class="welcome-action" href="learning.html">Explore My Courses <span aria-hidden="true">→</span></a></div></section>
+<h2 class="section-title">Learning Overview</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v14M8 7h8M8 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="stat-info"><div class="stat-value" id="courseCount">0</div><div class="stat-label">Enrolled Courses</div></div></div>
+<div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10v14H7zM9.5 17 8 21l4-2 4 2-1.5-4M10 7h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="stat-info"><div class="stat-value" id="certificateCount">0</div><div class="stat-label">Certificates</div></div></div>
+<div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="stat-info"><div class="stat-value" id="progressValue">0%</div><div class="stat-label">Learning Progress</div></div></div>
+<div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-info"><div class="stat-value" id="assessmentCount">0</div><div class="stat-label">Pending Assessments</div></div></div>
+</div>
+<section class="academy-purpose-card" aria-label="Academy mission and vision">
+<div class="academy-purpose-heading"><span class="academy-purpose-kicker">ANDROMEDA ESHS ACADEMY</span><h2>Our Purpose</h2><p>Learning that transforms knowledge into professional competence and meaningful impact.</p></div>
+<div class="academy-purpose-grid">
+<article class="academy-purpose-item"><div class="purpose-label">MISSION</div><p>To deliver practical, accessible and high-quality learning that transforms knowledge into professional competence and meaningful impact.</p></article>
+<article class="academy-purpose-item"><div class="purpose-label">VISION</div><p>To shape a future where competent professionals and responsible organisations drive safer workplaces, sustainable development, and lasting positive impact in Malawi and across the globe.</p></article>
+</div></section>
+<h2 class="section-title">Continue Learning</h2><div class="courses-grid" id="coursesContainer"><div class="course-loading"><div class="loading-spinner"></div><p>Loading your courses...</p></div></div>
+</div></main></div>
+<div class="dashboard-toast" id="dashboardToast" role="status" aria-live="polite"></div>
+<script type="module" src="js/dashboard.js"></script>
+<script src="js/theme.js"></script>
+</body></html>

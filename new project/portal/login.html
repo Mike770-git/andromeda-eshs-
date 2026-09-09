@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Student Login | ANDROMEDA ESHS ACADEMY
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/colors.css" rel="stylesheet"/>
+  <style>
+   *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top right,#173e78 0,#071d49 40%,#04132f 100%);font-family:Poppins,sans-serif;color:#071d49;display:flex;align-items:center;justify-content:center;padding:22px}.login-shell{width:min(450px,100%)}.login-card{background:#fff;border:1px solid rgba(212,175,55,.28);border-radius:22px;padding:34px;box-shadow:0 28px 80px rgba(0,0,0,.28)}.brand{text-align:center}.brand img{width:76px;height:76px;object-fit:contain}.eyebrow{margin-top:12px;color:#9b7b17;font-size:9px;font-weight:900;letter-spacing:.18em}.title{text-align:center;font:700 30px 'Playfair Display',serif;margin:7px 0;color:#071d49}.sub{text-align:center;color:#8991a2;font-size:10px;line-height:1.7;margin:0 0 24px}.group{margin-bottom:15px}.group label{display:block;font-size:9px;font-weight:800;margin-bottom:6px}.group input{width:100%;border:1px solid #dfe5ee;background:#fbfcfe;border-radius:10px;padding:12px;font:inherit;font-size:10px;outline:none}.group input:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.12);background:#fff}.password{position:relative}.password button{position:absolute;right:7px;top:7px;width:34px;height:34px;border:0;background:#f3f5f8;border-radius:8px;color:#071d49;cursor:pointer}.options{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#8991a2;margin:8px 0 17px}.options a{color:#071d49;font-weight:800;text-decoration:none}.login-btn{width:100%;border:0;background:#071d49;color:#fff;padding:13px;border-radius:10px;font:800 10px Poppins;cursor:pointer;box-shadow:0 10px 25px rgba(7,29,73,.16)}.login-btn:disabled{opacity:.6}.message{min-height:18px;text-align:center;color:#b13f3f;font-size:9px;margin:8px 0}.divider{display:flex;align-items:center;gap:10px;color:#a0a8b6;font-size:8px;margin:20px 0}.divider:before,.divider:after{content:"";height:1px;background:#e7ebf1;flex:1}.secondary{display:flex;gap:8px}.secondary a{flex:1;text-align:center;padding:11px 8px;border-radius:9px;text-decoration:none;font-size:9px;font-weight:800}.register{background:#f7efd1;color:#071d49}.admin{background:#eef2f9;color:#071d49}.note{text-align:center;color:#a0a8b6;font-size:8px;line-height:1.7;margin:17px 0 0}@media(max-width:480px){.login-card{padding:25px}.title{font-size:26px}}
+  .back-to-website{position:fixed;top:18px;left:20px;z-index:10;text-decoration:none;color:rgba(255,255,255,.82);font:700 10px Poppins,sans-serif;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:8px 11px;border-radius:9px;backdrop-filter:blur(10px)}.back-to-website:hover{color:#fff;background:rgba(255,255,255,.14)}</style>
+ </head>
+ <body>
+<a class="back-to-website" href="../index.html" aria-label="Back to website">← Website</a>
+  <main class="login-shell">
+   <section class="login-card">
+    <div class="brand">
+     <img alt="ANDROMEDA ESHS ACADEMY" src="../logos/academy-logo.png"/>
+     <div class="eyebrow">
+      ANDROMEDA ESHS ACADEMY
+     </div>
+     <h1 class="title">
+      Student Login
+     </h1>
+     <p class="sub">
+      Sign in to access your approved courses, assessments, learning materials and certificates.
+     </p>
+    </div>
+    <form id="loginForm">
+     <div class="group">
+      <label for="email">
+       Email Address
+      </label>
+      <input autocomplete="username" id="email" placeholder="Enter your email address" required="" type="email"/>
+     </div>
+     <div class="group">
+      <label for="password">
+       Password
+      </label>
+      <div class="password">
+       <input autocomplete="current-password" id="password" placeholder="Enter your password" required="" type="password"/>
+       <button aria-label="Show password" id="togglePassword" type="button">
+        ◉
+       </button>
+      </div>
+     </div>
+     <div class="options">
+      <label>
+       <input id="rememberMe" type="checkbox"/>
+       Remember me
+      </label>
+      <a href="forget-password.html">
+       Forgot password?
+      </a>
+     </div>
+     <div class="message" id="loginMessage">
+     </div>
+     <button class="login-btn" id="loginBtn" type="submit">
+      Sign In
+     </button>
+    </form>
+    <div class="divider">
+     <span>
+      ACCOUNT ACCESS
+     </span>
+    </div>
+    <div class="secondary">
+     <a class="register" href="register.html">
+      Create Account
+     </a>
+    </div>
+    <p class="note">
+     Course access is granted after enrolment and payment verification by ANDROMEDA ESHS ACADEMY.
+    </p>
+   </section>
+  </main>
+  <script src="js/login.js" type="module">
+  </script>
+ <script src="js/theme.js"></script>
+</body>
+</html>

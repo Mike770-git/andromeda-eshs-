@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   My Profile &amp; Settings | ANDROMEDA ESHS ACADEMY
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/colors.css" rel="stylesheet"/>
+  <link href="css/dashboard.css" rel="stylesheet"/>
+  <style>
+   .profile-page{min-height:100vh;background:var(--bg);padding:32px}.profile-shell{width:min(980px,100%);margin:auto}.profile-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.back-link{display:inline-flex;align-items:center;gap:8px;color:#fff;background:var(--navy);padding:10px 14px;border-radius:10px;font-size:10px;font-weight:800}.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:20px}.profile-card,.settings-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}.profile-card{background:linear-gradient(145deg,#061838,#0b2c6b);color:#fff;text-align:center}.avatar-wrap{width:116px;height:116px;border-radius:28px;margin:8px auto 16px;background:linear-gradient(135deg,var(--gold),var(--gold-light));padding:3px;box-shadow:0 15px 35px rgba(0,0,0,.18)}.avatar-wrap img,.avatar-placeholder{width:100%;height:100%;border-radius:25px;object-fit:cover}.avatar-placeholder{display:grid;place-items:center;color:var(--navy);font-size:38px;font-weight:900;background:#fff}.profile-name{font:700 25px 'Playfair Display',serif}.profile-email{font-size:10px;color:rgba(255,255,255,.65);margin-top:4px;word-break:break-word}.student-number{display:inline-flex;margin-top:16px;padding:7px 10px;border:1px solid rgba(212,175,55,.35);border-radius:99px;color:var(--gold-light);font-size:9px;font-weight:800}.eyebrow{font-size:9px;color:#9b7b17;font-weight:900;letter-spacing:.18em}.settings-card h1{font:700 30px 'Playfair Display',serif;color:var(--navy);margin:6px 0}.settings-card p.lead{font-size:11px;color:var(--muted);margin-top:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:9px;color:var(--navy);font-weight:800}.field input,.field select{width:100%;border:1px solid #dfe5ee;background:#fbfcfe;border-radius:10px;padding:11px 12px;font:inherit;font-size:10px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12);background:#fff}.section-box{border-top:1px solid #edf0f5;margin-top:22px;padding-top:20px}.photo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.upload-btn{display:inline-flex;padding:10px 13px;border-radius:9px;background:#f7efd1;color:var(--navy);font-size:9px;font-weight:900;cursor:pointer}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.save-btn{border:0;background:var(--navy);color:#fff;border-radius:9px;padding:11px 15px;font-size:9px;font-weight:900;cursor:pointer}.theme-btn{border:1px solid #dfe5ee;background:#fff;color:var(--navy);border-radius:9px;padding:10px 13px;font-size:9px;font-weight:800;cursor:pointer}.status{min-height:18px;font-size:9px;margin-top:10px}.dark-mode{background:#101827!important;color:#eef3fb}.dark-mode .profile-shell .settings-card{background:#172235;border-color:#2c3a50}.dark-mode .settings-card h1,.dark-mode .field label{color:#fff}.dark-mode .settings-card p.lead,.dark-mode .eyebrow{color:#b7c2d4}.dark-mode .field input,.dark-mode .field select{background:#101827;color:#fff;border-color:#34445c}.dark-mode .theme-btn{background:#172235;color:#fff;border-color:#34445c}.dark-mode .section-box{border-color:#2c3a50}
+@media(max-width:760px){.profile-page{padding:18px}.profile-top{align-items:flex-start;flex-direction:column}.profile-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.settings-card h1{font-size:26px}}
+  </style>
+ </head>
+ <body>
+  <main class="profile-page" id="profilePage">
+   <div class="profile-shell">
+    <div class="profile-top">
+     <div>
+      <div class="eyebrow">
+       ACCOUNT CENTRE
+      </div>
+      <h2 style="margin:4px 0;color:var(--navy);font-family:'Playfair Display',serif;font-size:25px">
+       My Profile &amp; Settings
+      </h2>
+     </div>
+     <a class="back-link" href="dashboard.html">
+      ← Dashboard
+     </a>
+    </div>
+    <div class="profile-grid">
+     <section class="profile-card">
+      <div class="avatar-wrap">
+       <img alt="Profile picture" id="avatarImage" style="display:none"/>
+       <div class="avatar-placeholder" id="avatarPlaceholder">
+        S
+       </div>
+      </div>
+      <div class="profile-name" id="profileName">
+       Student
+      </div>
+      <div class="profile-email" id="profileEmail">
+       Loading…
+      </div>
+      <div class="student-number" id="studentNumber">
+       AEC-—
+      </div>
+      <p style="font-size:9px;color:rgba(255,255,255,.58);line-height:1.7;margin-top:18px">
+       Keep your profile information up to date. Your full name is used on official learning records and certificates.
+      </p>
+     </section>
+     <section class="settings-card">
+      <div class="eyebrow">
+       PERSONAL INFORMATION
+      </div>
+      <h1>
+       Profile Settings
+      </h1>
+      <p class="lead">
+       Update your learner information and dashboard appearance.
+      </p>
+      <form id="profileForm">
+       <div class="form-grid">
+        <div class="field">
+         <label>
+          Full Name
+         </label>
+         <input id="fullName" required=""/>
+        </div>
+        <div class="field">
+         <label>
+          Email Address
+         </label>
+         <input id="email" readonly="" type="email"/>
+        </div>
+        <div class="field">
+         <label>
+          Phone / WhatsApp
+         </label>
+         <input id="phone"/>
+        </div>
+        <div class="field">
+         <label>
+          Gender
+         </label>
+         <input id="gender"/>
+        </div>
+        <div class="field">
+         <label>
+          Date of Birth
+         </label>
+         <input id="dob" type="date"/>
+        </div>
+        <div class="field">
+         <label>
+          Country
+         </label>
+         <input id="country"/>
+        </div>
+        <div class="field">
+         <label>
+          City / District
+         </label>
+         <input id="location"/>
+        </div>
+        <div class="field">
+         <label>
+          Occupation
+         </label>
+         <input id="occupation"/>
+        </div>
+        <div class="field">
+         <label>
+          Organisation / Employer
+         </label>
+         <input id="organisation"/>
+        </div>
+        <div class="field">
+         <label>
+          Highest Qualification
+         </label>
+         <input id="qualification"/>
+        </div>
+       </div>
+       <div class="section-box">
+        <div class="eyebrow">
+         DASHBOARD APPEARANCE
+        </div>
+        <p style="font-size:10px;color:var(--muted);margin:6px 0 0">
+         Choose the appearance you prefer on this device.
+        </p>
+        <div class="actions">
+         <button class="theme-btn" id="themeToggle" type="button">
+          Switch Theme
+         </button>
+        </div>
+       </div>
+       <div class="actions">
+        <button class="save-btn" id="saveBtn" type="submit">
+         Save Profile
+        </button>
+        <button class="theme-btn" id="logoutBtn" type="button">
+         Log Out
+        </button>
+       </div>
+       <div class="status" id="status">
+       </div>
+      </form>
+     </section>
+    </div>
+   </div>
+  </main>
+  <script src="js/profile.js" type="module">
+  </script>
+ <script src="js/theme.js"></script>
+</body>
+</html>

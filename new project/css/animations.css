@@ -1,0 +1,448 @@
+/*==================================================
+      ANDROMEDA ESHS CONSULT
+      PREMIUM ANIMATIONS
+==================================================*/
+
+
+/*==================================================
+FADE UP
+==================================================*/
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+/*==================================================
+FADE LEFT
+==================================================*/
+
+@keyframes fadeLeft{
+
+from{
+
+opacity:0;
+
+transform:translateX(-60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+
+
+/*==================================================
+FADE RIGHT
+==================================================*/
+
+@keyframes fadeRight{
+
+from{
+
+opacity:0;
+
+transform:translateX(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+
+
+/*==================================================
+ZOOM IN
+==================================================*/
+
+@keyframes zoomIn{
+
+from{
+
+opacity:0;
+
+transform:scale(.92);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+
+/*==================================================
+FLOATING
+==================================================*/
+
+@keyframes floating{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+
+/*==================================================
+SOFT PULSE
+==================================================*/
+
+@keyframes softPulse{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.03);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+
+/*==================================================
+SERVICE SLIDER
+==================================================*/
+
+@keyframes serviceSlide{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    100%{
+        transform:translateX(calc(-50% - 17.5px));
+    }
+
+}
+
+/*==================================================
+SHINE EFFECT
+==================================================*/
+
+@keyframes shine{
+
+0%{
+
+left:-120%;
+
+}
+
+100%{
+
+left:120%;
+
+}
+
+}
+/*==================================================
+ANIMATION CLASSES
+==================================================*/
+
+.fade-up{
+
+opacity:0;
+
+animation:fadeUp .9s ease forwards;
+
+}
+
+.fade-left{
+
+opacity:0;
+
+animation:fadeLeft .9s ease forwards;
+
+}
+
+.fade-right{
+
+opacity:0;
+
+animation:fadeRight .9s ease forwards;
+
+}
+
+.zoom{
+
+opacity:0;
+
+animation:zoomIn .8s ease forwards;
+
+}
+
+.float{
+
+animation:floating 4.5s ease-in-out infinite;
+
+}
+
+.soft-pulse{
+
+animation:softPulse 3s ease-in-out infinite;
+
+}
+
+
+
+/*==================================================
+HOVER LIFT
+==================================================*/
+
+.hover-lift{
+
+transition:
+transform .35s ease,
+box-shadow .35s ease;
+
+}
+
+.hover-lift:hover{
+
+transform:translateY(-10px);
+
+box-shadow:
+0 22px 55px rgba(0,0,0,.12);
+
+}
+
+
+
+/*==================================================
+IMAGE ZOOM
+==================================================*/
+
+.image-zoom{
+
+overflow:hidden;
+
+border-radius:24px;
+
+}
+
+.image-zoom img{
+
+transition:
+transform .6s ease,
+filter .6s ease;
+
+}
+
+.image-zoom:hover img{
+
+transform:scale(1.08);
+
+filter:brightness(1.04);
+
+}
+
+
+
+/*==================================================
+BUTTON HOVER
+==================================================*/
+
+.btn-primary,
+.btn-secondary{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.btn-primary::before,
+.btn-secondary::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:60%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+120deg,
+
+transparent,
+
+rgba(255,255,255,.35),
+
+transparent
+
+);
+
+transition:none;
+
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before{
+
+animation:shine .9s linear;
+
+}
+
+
+
+/*==================================================
+CARD HOVER
+==================================================*/
+
+.service-card,
+.programme-card,
+.why-card,
+.about-card{
+
+transition:
+
+transform .35s ease,
+
+box-shadow .35s ease;
+
+}
+
+.service-card:hover,
+.programme-card:hover,
+.why-card:hover,
+.about-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+
+/*==================================================
+ICON ANIMATION
+==================================================*/
+
+.service-icon,
+.impact-icon,
+.about-icon{
+
+transition:
+
+transform .35s ease,
+
+box-shadow .35s ease;
+
+}
+
+.service-card:hover .service-icon,
+.why-card:hover .impact-icon,
+.about-card:hover .about-icon{
+
+transform:rotate(-8deg) scale(1.08);
+
+}
+
+
+
+/*==================================================
+SERVICE SLIDER
+==================================================*/
+
+.services-slider:hover .services-track{
+
+animation-play-state:paused;
+
+}
+
+
+
+/*==================================================
+SMOOTH SCROLL REVEAL
+==================================================*/
+
+.reveal{
+
+opacity:0;
+
+transform:translateY(50px);
+
+transition:
+
+opacity .8s ease,
+
+transform .8s ease;
+
+}
+
+.reveal.active{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+/*==================================================
+END OF FILE
+==================================================*/

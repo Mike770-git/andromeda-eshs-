@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="ANDROMEDA ESHS CONSULT provides innovative ESG, sustainability, ESHS, quality, social management, documentation and sustainable project management solutions." name="description"/>
+  <title>
+   ANDROMEDA ESHS CONSULT | Sustainability • Safety • Quality
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="css/public-premium.css" rel="stylesheet"/>
+  <style>
+   /* =========================================================
+           ANDROMEDA ESHS CONSULT
+           PREMIUM PUBLIC WEBSITE
+        ========================================================= */
+
+        :root {
+            --navy: #071d49;
+            --navy-dark: #04132f;
+            --navy-soft: #102d61;
+
+            --gold: #d4af37;
+            --gold-light: #f2df9a;
+            --gold-soft: #f8f1d8;
+
+            --white: #ffffff;
+            --off-white: #f7f8fb;
+            --surface: #fbfcfe;
+
+            --text: #172033;
+            --muted: #657085;
+            --border: #e7eaf0;
+
+            --shadow:
+                0 20px 60px rgba(7, 29, 73, 0.08);
+
+            --radius: 22px;
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        button {
+            font-family: inherit;
+        }
+
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+
+        /* =========================================================
+           TOP LINE
+        ========================================================= */
+
+        .top-line {
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--navy),
+                var(--gold),
+                var(--navy)
+            );
+        }
+
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(7,29,73,.08);
+        }
+
+
+        .nav {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+        }
+
+
+        .brand img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+
+        .brand-text strong {
+            font-family: "Manrope", sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .05em;
+            color: var(--navy);
+        }
+
+
+        .brand-text span {
+            margin-top: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            color: var(--gold);
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+            font-size: 12px;
+            font-weight: 600;
+            color: #445066;
+            transition: .25s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .25s ease;
+        }
+
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+
+        .nav-button {
+            padding: 11px 17px;
+            border-radius: 9px;
+            background: var(--navy);
+            color: white !important;
+        }
+
+
+        .nav-button::after {
+            display: none;
+        }
+
+
+        .nav-button:hover {
+            background: var(--navy-soft);
+            transform: translateY(-1px);
+        }
+
+
+        .menu-button {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+        }
+
+
+        .menu-button span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            margin: 4px auto;
+            background: var(--navy);
+        }
+
+
+        .mobile-menu {
+            display: none;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            position: relative;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    110deg,
+                    #06183c 0%,
+                    #09265a 58%,
+                    #0d336e 100%
+                );
+            color: white;
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            right: -260px;
+            top: -240px;
+            border: 1px solid rgba(212,175,55,.2);
+            border-radius: 50%;
+        }
+
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -160px;
+            bottom: -240px;
+            border: 1px solid rgba(212,175,55,.12);
+            border-radius: 50%;
+        }
+
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.02fr .98fr;
+            align-items: center;
+            gap: 70px;
+            padding: 90px 0;
+        }
+
+
+        .hero-content {
+            max-width: 690px;
+        }
+
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 23px;
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+
+        .eyebrow::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(44px, 5.5vw, 76px);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -.03em;
+            margin-bottom: 26px;
+        }
+
+
+        .hero h1 em {
+            color: var(--gold-light);
+            font-style: normal;
+        }
+
+
+        .hero-description {
+            max-width: 620px;
+            color: rgba(255,255,255,.78);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 34px;
+        }
+
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 38px;
+        }
+
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 21px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+
+        .button-gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+
+        .button-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(212,175,55,.22);
+        }
+
+
+        .button-outline {
+            border: 1px solid rgba(255,255,255,.28);
+            color: white;
+        }
+
+
+        .button-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+
+        .hero-note {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            color: rgba(255,255,255,.58);
+            font-size: 10px;
+        }
+
+
+        .hero-note span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        .hero-note i {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+
+        .hero-visual {
+            position: relative;
+        }
+
+
+        .hero-photo {
+            position: relative;
+            height: 520px;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,.16);
+            box-shadow: 0 30px 80px rgba(0,0,0,.28);
+        }
+
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .hero-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(7,29,73,.04),
+                    rgba(7,29,73,.42)
+                );
+        }
+
+
+        .hero-card {
+            position: absolute;
+            left: -35px;
+            bottom: 35px;
+            z-index: 3;
+            width: 245px;
+            padding: 21px;
+            background: rgba(255,255,255,.97);
+            color: var(--navy);
+            border-radius: 16px;
+            box-shadow: 0 18px 50px rgba(0,0,0,.2);
+        }
+
+
+        .hero-card small {
+            display: block;
+            margin-bottom: 7px;
+            color: #8b7440;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+
+        .hero-card strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 19px;
+            line-height: 1.25;
+        }
+
+
+        /* =========================================================
+           GENERAL SECTIONS
+        ========================================================= */
+
+        section {
+            padding: 100px 0;
+        }
+
+
+        .section-heading {
+            max-width: 760px;
+            margin-bottom: 50px;
+        }
+
+
+        .section-heading.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+
+        .section-label {
+            display: block;
+            margin-bottom: 11px;
+            color: #a28427;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+            font-size: clamp(34px, 4vw, 50px);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+
+        /* =========================================================
+           INTRO
+        ========================================================= */
+
+        .intro {
+            background: white;
+        }
+
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+
+        .intro-title {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+
+        .intro-copy p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+
+        .discover-link {
+            display: inline-flex;
+            margin-top: 12px;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 5px;
+        }
+
+
+        .approach {
+            border-left: 1px solid var(--gold);
+            padding-left: 35px;
+        }
+
+
+        .approach h3 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+
+        .approach p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 27px;
+        }
+
+
+        .approach-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px 35px;
+        }
+
+
+        .approach-list div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+
+        .approach-list i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+
+        /* =========================================================
+           SERVICES
+        ========================================================= */
+
+        .services {
+            background: var(--off-white);
+        }
+
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+
+        .service {
+            background: white;
+            padding: 34px 30px;
+            min-height: 260px;
+            transition: .3s ease;
+        }
+
+
+        .service:hover {
+            background: #fcfaf2;
+            transform: translateY(-3px);
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow);
+        }
+
+
+        .service-number {
+            color: #b69b42;
+            font-family: "Manrope", sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .15em;
+            margin-bottom: 25px;
+        }
+
+
+        .service h3 {
+            color: var(--navy);
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            line-height: 1.25;
+            margin-bottom: 13px;
+        }
+
+
+        .service p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+
+        .service-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+
+        /* =========================================================
+           ACADEMY
+        ========================================================= */
+
+        .academy {
+            background: var(--navy);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .academy::before {
+            content: "";
+            position: absolute;
+            right: -180px;
+            top: -180px;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(212,175,55,.16);
+            border-radius: 50%;
+        }
+
+
+        .academy-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+
+        .academy .section-label {
+            color: var(--gold-light);
+        }
+
+
+        .academy h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(35px, 4vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+
+        .academy-copy {
+            color: rgba(255,255,255,.7);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 26px;
+        }
+
+
+        .academy-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+
+        .academy-feature {
+            padding: 17px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 10px;
+            background: rgba(255,255,255,.04);
+        }
+
+
+        .academy-feature strong {
+            display: block;
+            color: white;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+
+        .academy-feature span {
+            color: rgba(255,255,255,.55);
+            font-size: 9px;
+        }
+
+
+        .academy-panel {
+            padding: 35px;
+            border: 1px solid rgba(212,175,55,.25);
+            background: rgba(255,255,255,.045);
+            border-radius: 18px;
+        }
+
+
+        .academy-panel h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            margin-bottom: 14px;
+        }
+
+
+        .academy-panel p {
+            color: rgba(255,255,255,.64);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           PURPOSE
+        ========================================================= */
+
+        .purpose {
+            background: white;
+        }
+
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+
+        .purpose-card {
+            padding: 36px;
+            border-top: 3px solid var(--gold);
+            background: var(--surface);
+        }
+
+
+        .purpose-card h3 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+
+        .purpose-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+
+        /* =========================================================
+           IMPACT
+        ========================================================= */
+
+        .impact {
+            background: #f6f7f9;
+        }
+
+
+        .impact-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+
+        .impact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 21px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+
+        .impact-item span {
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: var(--gold-soft);
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+
+        /* =========================================================
+           CTA
+        ========================================================= */
+
+        .cta-section {
+            padding: 85px 0;
+            background:
+                linear-gradient(
+                    120deg,
+                    #f7efd1,
+                    #fffdf6
+                );
+        }
+
+
+        .cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+
+        .cta-inner h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--navy);
+            font-size: 37px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+
+        .cta-inner p {
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            background: var(--navy-dark);
+            color: white;
+            padding: 65px 0 25px;
+        }
+
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr .7fr .7fr;
+            gap: 60px;
+            padding-bottom: 45px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+
+        .footer-brand {
+            margin-bottom: 18px;
+        }
+
+
+        .footer-about {
+            max-width: 450px;
+            color: rgba(255,255,255,.52);
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+
+        .footer-column h3 {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .16em;
+            color: var(--gold-light);
+            margin-bottom: 17px;
+        }
+
+
+        .footer-column a {
+            display: block;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,.62);
+            font-size: 10px;
+        }
+
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 22px;
+            color: rgba(255,255,255,.38);
+            font-size: 9px;
+        }
+
+
+        /* =========================================================
+           ANIMATION
+        ========================================================= */
+
+        .fade-up {
+            animation: fadeUp .8s ease both;
+        }
+
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media(max-width: 1000px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .hero-grid,
+            .intro-grid,
+            .academy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-visual {
+                max-width: 700px;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+
+        @media(max-width: 700px) {
+
+            .container {
+                width: min(100% - 28px, 1180px);
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .hero-grid {
+                padding: 70px 0;
+                gap: 45px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .hero-photo {
+                height: 390px;
+            }
+
+            .hero-card {
+                left: 15px;
+                bottom: 18px;
+            }
+
+            .intro-grid,
+            .academy-grid {
+                gap: 45px;
+            }
+
+            .approach {
+                padding-left: 20px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .purpose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-list {
+                grid-template-columns: 1fr;
+            }
+
+            .academy-features {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+        }
+  </style>
+ </head>
+ <body>
+  <div class="top-line">
+  </div>
+  <!-- =========================================================
+     HEADER
+========================================================= -->
+  <header>
+   <div class="container">
+    <nav class="nav">
+     <a class="brand" href="index.html">
+      <img alt="ANDROMEDA ESHS CONSULT" src="logos/consult-logo.jpg"/>
+      <div class="brand-text">
+       <strong>
+        ANDROMEDA
+       </strong>
+       <span>
+        ESHS CONSULT
+       </span>
+      </div>
+     </a>
+     <div class="nav-links">
+      <a href="index.html">
+       Home
+      </a>
+      <a href="about.html">
+       About
+      </a>
+      <a href="services.html">
+       Services
+      </a>
+      <a href="courses.html">
+       Training
+      </a>
+      <a href="portal.html">
+       Learning Portal
+      </a>
+      <a href="contact.html">
+       Contact
+      </a>
+      <a href="vacancies.html">
+       Vacancies
+      </a>
+      <a class="nav-button" href="portal/login.html">
+       Student Login
+      </a>
+     </div>
+     <button aria-label="Open navigation" class="menu-button" id="menuButton">
+      <span>
+      </span>
+      <span>
+      </span>
+      <span>
+      </span>
+     </button>
+    </nav>
+   </div>
+   <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">
+     Home
+    </a>
+    <a href="about.html">
+     About
+    </a>
+    <a href="services.html">
+     Services
+    </a>
+    <a href="courses.html">
+     Training
+    </a>
+    <a href="portal.html">
+     Learning Portal
+    </a>
+    <a href="contact.html">
+     Contact
+    </a>
+    <a href="vacancies.html">
+     Vacancies
+    </a>
+    <a href="portal/login.html">
+     Student Login
+    </a>
+   </div>
+  </header>
+  <!-- =========================================================
+     HERO
+========================================================= -->
+  <main>
+   <section class="hero">
+    <div class="container">
+     <div class="hero-grid">
+      <div class="hero-content fade-up">
+       <span class="eyebrow">
+        ANDROMEDA ESHS CONSULT
+       </span>
+       <h1>
+        Building
+        <em>
+         safer, greener
+        </em>
+        and future-ready organisations.
+       </h1>
+       <p class="hero-description">
+        To Deliver Innovative ESG, Sustainability,
+                    ESHS, Quality, and Project Management Solutions
+                    that help Organizations Manage Risks, Improve
+                    Performance, Ensure Compliance, and Create
+                    Sustainable Value.
+       </p>
+       <div class="hero-actions">
+        <a class="button button-gold" href="services.html">
+         Explore Our Services
+        </a>
+        <a class="button button-outline" href="portal.html">
+         Visit Learning Portal
+        </a>
+       </div>
+       <div class="hero-note">
+        <span>
+         <i>
+         </i>
+         Practical Solutions
+        </span>
+        <span>
+         <i>
+         </i>
+         Professional Expertise
+        </span>
+        <span>
+         <i>
+         </i>
+         Sustainable Value
+        </span>
+       </div>
+      </div>
+      <div class="hero-visual fade-up">
+       <div class="hero-photo">
+        <img alt="Professionals collaborating and learning" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+       </div>
+       <div class="hero-card">
+        <small>
+         Our Commitment
+        </small>
+        <strong>
+         Together, building a safer,
+                        greener and more sustainable future.
+        </strong>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+     INTRODUCTION
+========================================================= -->
+   <section class="intro">
+    <div class="container">
+     <div class="intro-grid">
+      <div>
+       <span class="section-label">
+        Who We Are
+       </span>
+       <h2 class="intro-title">
+        ANDROMEDA ESHS CONSULT
+       </h2>
+      </div>
+      <div class="intro-copy">
+       <p>
+        ANDROMEDA ESHS CONSULT is committed to
+                    delivering innovative ESG, Sustainability,
+                    Environmental, Social, Health &amp; Safety,
+                    Quality and Project Management solutions
+                    that help organisations manage risks,
+                    improve performance, ensure compliance
+                    and create sustainable value.
+       </p>
+       <p>
+        We support organisations in developing
+                    safer workplaces, responsible operations,
+                    stronger management systems and sustainable
+                    approaches that create measurable and
+                    lasting value.
+       </p>
+       <p>
+        Through the ANDROMEDA ESHS ACADEMY, we also
+                    provide practical professional learning
+                    programmes designed to strengthen knowledge,
+                    skills and organisational capability.
+       </p>
+       <a class="discover-link" href="about.html">
+        Discover ANDROMEDA
+        <span style="margin-left:8px;">
+         →
+        </span>
+       </a>
+      </div>
+     </div>
+     <div class="approach" style="margin-top:70px;">
+      <h3>
+       Purpose-led. Practical. Professional.
+      </h3>
+      <p>
+       We combine practical experience,
+                internationally recognised principles
+                and innovative approaches to help
+                organisations build resilient,
+                responsible and future-ready operations.
+      </p>
+      <div class="approach-list">
+       <div>
+        <i>
+        </i>
+        Safety
+       </div>
+       <div>
+        <i>
+        </i>
+        Sustainability
+       </div>
+       <div>
+        <i>
+        </i>
+        Quality
+       </div>
+       <div>
+        <i>
+        </i>
+        Excellence
+       </div>
+       <div>
+        <i>
+        </i>
+        Compliance
+       </div>
+       <div>
+        <i>
+        </i>
+        Innovation
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+     SERVICES
+========================================================= -->
+   <section class="services">
+    <div class="container">
+     <div class="section-heading">
+      <span class="section-label">
+       Services Portfolio
+      </span>
+      <h2>
+       Professional consulting solutions
+      </h2>
+      <p>
+       Supporting organisations across
+                environmental responsibility, workplace
+                safety, ESG, social management, quality,
+                sustainable projects, documentation and
+                professional capacity building.
+      </p>
+     </div>
+     <div class="service-grid">
+      <article class="service">
+       <div class="service-number">
+        01
+       </div>
+       <h3>
+        Environmental Services
+       </h3>
+       <p>
+        Environmental Impact Assessment,
+                    Environmental and Social Management Plans,
+                    environmental audits, waste management,
+                    monitoring, climate change and
+                    sustainability advisory.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        02
+       </div>
+       <h3>
+        Occupational Safety &amp; Health
+       </h3>
+       <p>
+        Occupational health and safety risk
+                    assessments, audits, inspections,
+                    training, management systems, incident
+                    investigation and emergency preparedness.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        03
+       </div>
+       <h3>
+        ESG &amp; Sustainability
+       </h3>
+       <p>
+        ESG strategy and integration,
+                    sustainability planning, reporting,
+                    ESG risk assessment, climate change,
+                    carbon management and responsible
+                    supply chain support.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        04
+       </div>
+       <h3>
+        Social Management
+       </h3>
+       <p>
+        Social impact assessment, stakeholder
+                    engagement, community development,
+                    grievance redress mechanisms,
+                    resettlement and inclusive development.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        05
+       </div>
+       <h3>
+        Quality Management
+       </h3>
+       <p>
+        Quality Management Systems, ISO 9001
+                    implementation support, quality audits,
+                    assurance, quality control, process
+                    improvement and corrective action.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        06
+       </div>
+       <h3>
+        Sustainable Project Management
+       </h3>
+       <p>
+        Sustainable project planning, monitoring
+                    and evaluation, project risk management,
+                    governance, stakeholder engagement and
+                    environmental and social performance.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        07
+       </div>
+       <h3>
+        Documentation Services
+       </h3>
+       <p>
+        Policy and procedure development,
+                    management plans, manuals, guidelines,
+                    reports, assessments, compliance
+                    documentation and document systems.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        08
+       </div>
+       <h3>
+        Training &amp; Capacity Building
+       </h3>
+       <p>
+        Occupational Safety &amp; Health,
+                    ESG and sustainability, environmental
+                    management, social safeguards, quality,
+                    project management and leadership training.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+      <article class="service">
+       <div class="service-number">
+        09
+       </div>
+       <h3>
+        Integrated Solutions
+       </h3>
+       <p>
+        Integrated approaches combining safety,
+                    sustainability, quality, ESG and project
+                    management to support responsible,
+                    resilient and future-ready organisations.
+       </p>
+       <a class="service-link" href="services.html">
+        Explore Service →
+       </a>
+      </article>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+     ACADEMY
+========================================================= -->
+   <section class="academy">
+    <div class="container">
+     <div class="academy-grid">
+      <div>
+       <span class="section-label">
+        Professional Learning
+       </span>
+       <h2>
+        ANDROMEDA ESHS ACADEMY
+       </h2>
+       <p class="academy-copy">
+        A professional learning platform designed
+                    to provide accessible, structured and
+                    practical learning in ESHS, ESG,
+                    sustainability, quality and related
+                    professional disciplines.
+       </p>
+       <a class="button button-gold" href="portal.html">
+        Enter Learning Portal
+       </a>
+      </div>
+      <div class="academy-panel">
+       <h3>
+        Learn. Apply. Progress.
+       </h3>
+       <p>
+        Learners can access structured courses,
+                    learning materials, videos, assessments,
+                    progress tracking and professional
+                    certificates through the learning portal.
+       </p>
+       <div class="academy-features" style="margin-top:25px;">
+        <div class="academy-feature">
+         <strong>
+          Structured Courses
+         </strong>
+         <span>
+          Professionally organised learning
+         </span>
+        </div>
+        <div class="academy-feature">
+         <strong>
+          Online Assessments
+         </strong>
+         <span>
+          Quizzes and final assessments
+         </span>
+        </div>
+        <div class="academy-feature">
+         <strong>
+          Learning Materials
+         </strong>
+         <span>
+          Documents and video resources
+         </span>
+        </div>
+        <div class="academy-feature">
+         <strong>
+          Professional Certificates
+         </strong>
+         <span>
+          Certificates upon completion
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+     MISSION / VISION
+========================================================= -->
+   <section class="purpose">
+    <div class="container">
+     <div class="section-heading center">
+      <span class="section-label">
+       Our Purpose
+      </span>
+      <h2>
+       Vision &amp; Mission
+      </h2>
+     </div>
+     <div class="purpose-grid">
+      <article class="purpose-card">
+       <h3>
+        Mission
+       </h3>
+       <p>
+        To Deliver Innovative ESG, Sustainability,
+                    ESHS, Quality, and Project Management
+                    Solutions that help Organizations Manage
+                    Risks, Improve Performance, Ensure
+                    Compliance, and Create Sustainable Value.
+       </p>
+      </article>
+      <article class="purpose-card">
+       <h3>
+        Vision
+       </h3>
+       <p>
+        To be a Leading Force in Advancing ESG,
+                    sustainability, and ESHS Excellence,
+                    Enabling Organizations to Build Resilient,
+                    Responsible, and Future-ready Operations.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+     IMPACT
+========================================================= -->
+   <section class="impact">
+    <div class="container">
+     <div class="section-heading">
+      <span class="section-label">
+       Our Impact
+      </span>
+      <h2>
+       Creating meaningful and sustainable impact.
+      </h2>
+     </div>
+     <div class="impact-list">
+      <div class="impact-item">
+       <span>
+        01
+       </span>
+       Promoting safer workplaces.
+      </div>
+      <div class="impact-item">
+       <span>
+        02
+       </span>
+       Supporting environmental stewardship.
+      </div>
+      <div class="impact-item">
+       <span>
+        03
+       </span>
+       Strengthening social responsibility.
+      </div>
+      <div class="impact-item">
+       <span>
+        04
+       </span>
+       Enhancing organizational performance.
+      </div>
+      <div class="impact-item">
+       <span>
+        05
+       </span>
+       Advancing ESG integration.
+      </div>
+      <div class="impact-item">
+       <span>
+        06
+       </span>
+       Improving project outcomes.
+      </div>
+      <div class="impact-item">
+       <span>
+        07
+       </span>
+       Driving sustainable development.
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- =========================================================
+     CTA
+========================================================= -->
+   <section id="partners" class="partners-section">
+    <div class="container">
+     <div class="text-center">
+      <span class="section-badge">
+       OUR PARTNERS &amp; COLLABORATORS
+      </span>
+      <h2 class="section-title">
+       Working Across Sectors
+      </h2>
+      <div class="section-line">
+      </div>
+      <p class="section-text">
+       We work across sectors with organisations that share our commitment to responsible, safe, sustainable, and resilient development.
+      </p>
+     </div>
+     <div class="partners-grid">
+      <article class="partner-card">
+       <div class="partner-number">01</div><h3>
+        Construction Companies
+       </h3>
+       <p>
+        We collaborate with construction companies to support safe, compliant, and environmentally responsible project delivery through ESHS and sustainability solutions.
+       </p>
+      </article>
+      <article class="partner-card">
+       <div class="partner-number">02</div><h3>
+        Construction Consulting Firms
+       </h3>
+       <p>
+        We partner with construction consulting firms to strengthen ESHS management, compliance, risk management, and sustainability across projects.
+       </p>
+      </article>
+      <article class="partner-card">
+       <div class="partner-number">03</div><h3>
+        Banks and Corporates
+       </h3>
+       <p>
+        We work with banks and corporate organisations to advance ESG integration, sustainability practices, workplace safety, and responsible business operations.
+       </p>
+      </article>
+      <article class="partner-card">
+       <div class="partner-number">04</div><h3>
+        SMEs and Private Companies
+       </h3>
+       <p>
+        We support SMEs and private companies with practical ESHS, ESG, compliance, and risk management solutions tailored to their operational needs.
+       </p>
+      </article>
+      <article class="partner-card">
+       <div class="partner-number">05</div><h3>
+        NGOs and Development Organisations
+       </h3>
+       <p>
+        We collaborate with NGOs and development organisations to promote environmental and social safeguards, occupational safety, sustainability, and responsible project implementation.
+       </p>
+      </article>
+      <article class="partner-card">
+       <div class="partner-number">06</div><h3>
+        Public Sector and Parastatals
+       </h3>
+       <p>
+        We work with public institutions and parastatals to strengthen environmental, social, health, safety, compliance, and sustainability performance.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="cta-section">
+    <div class="container">
+     <div class="cta-inner">
+      <div>
+       <span class="section-label">
+        Let's Work Together
+       </span>
+       <h2>
+        Your trusted partner in
+                    sustainability, safety and quality.
+       </h2>
+       <p>
+        Talk to ANDROMEDA ESHS CONSULT about
+                    practical solutions for your organisation.
+       </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
+       <a class="button" href="https://wa.me/265884017434?text=Hello%20ANDROMEDA%20ESHS%20CONSULT%2C%20I%20would%20like%20to%20make%20an%20enquiry." id="homeWhatsAppBtn" rel="noopener" style="background:#2E8B57;color:white;white-space:nowrap" target="_blank">
+        WhatsApp Us
+       </a>
+       <a class="button" href="mailto:androconsult@yahoo.com?subject=Website%20Enquiry" id="homeEmailBtn" style="background:#071d49;color:white;white-space:nowrap">
+        Email Us
+       </a>
+       <a class="button" href="contact.html" style="
+                    background:#071d49;
+                    color:white;
+                    white-space:nowrap;
+                ">
+        Contact Us
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- =========================================================
+     FOOTER
+========================================================= -->
+  <footer>
+   <div class="container">
+    <div class="footer-grid">
+     <div>
+      <a class="brand footer-brand" href="index.html">
+       <img alt="ANDROMEDA ESHS CONSULT" src="logos/consult-logo.jpg"/>
+       <div class="brand-text">
+        <strong style="color:white;">
+         ANDROMEDA
+        </strong>
+        <span>
+         ESHS CONSULT
+        </span>
+       </div>
+      </a>
+      <p class="footer-about">
+       To Deliver Innovative ESG, Sustainability,
+                    ESHS, Quality, and Project Management
+                    Solutions that help Organizations Manage
+                    Risks, Improve Performance, Ensure
+                    Compliance, and Create Sustainable Value.
+      </p>
+     </div>
+     <div class="footer-column">
+      <h3>
+       Explore
+      </h3>
+      <a href="about.html">
+       About Us
+      </a>
+      <a href="services.html">
+       Services
+      </a>
+      <a href="courses.html">
+       Training Programmes
+      </a>
+      <a href="vacancies.html">
+       Vacancies
+      </a>
+      <a href="portal.html">
+       Learning Portal
+      </a>
+     </div>
+     <div class="footer-column">
+      <h3>
+       Access
+      </h3>
+      <a href="portal/login.html">
+       Student Login
+      </a>
+      <a href="portal/register.html">
+       Student Registration
+      </a>
+      <a href="contact.html">
+       Contact Us
+      </a>
+     </div>
+    </div>
+    <a aria-label="" class="admin-secret-mark" href="secure-office/login.html" title="">
+     •
+    </a>
+    <div class="footer-bottom">
+     <span>
+      © 2026 ANDROMEDA ESHS CONSULT.
+                All Rights Reserved.
+     </span>
+     <span>
+      Making sustainability, safety and quality a reality.
+     </span>
+    </div>
+   </div>
+  </footer>
+  <script>
+   /* =========================================================
+       MOBILE NAVIGATION
+    ========================================================= */
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+
+    if (menuButton && mobileMenu) {
+
+        menuButton.addEventListener(
+            "click",
+            () => {
+
+                mobileMenu.classList.toggle("open");
+
+            }
+        );
+
+
+        mobileMenu
+            .querySelectorAll("a")
+            .forEach(link => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        mobileMenu.classList.remove(
+                            "open"
+                        );
+
+                    }
+                );
+
+            });
+
+    }
+  </script>
+ </body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Create Account | ANDROMEDA ESHS Academy
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/colors.css" rel="stylesheet"/>
+  <link href="../css/animations.css" rel="stylesheet"/>
+  <link href="css/portal.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="register-page">
+   <div class="register-card">
+    <div class="login-logo">
+     <img alt="ANDROMEDA" src="../logos/academy-logo.png"/>
+    </div>
+    <h1>
+     Create Your Account
+    </h1>
+    <p class="register-subtitle">
+     Complete the form below to begin your professional learning journey.
+    </p>
+    <form id="registerForm">
+     <h2 class="form-heading">
+      Personal Information
+     </h2>
+     <div class="form-grid">
+      <div class="input-group">
+       <label for="fullname">
+        Full Name
+       </label>
+       <input id="fullname" placeholder="Enter your full name" type="text"/>
+       <small class="error-text" id="fullnameError">
+       </small>
+      </div>
+      <div class="input-group">
+       <label for="email">
+        Email Address
+       </label>
+       <input id="email" placeholder="Enter your email" type="email"/>
+       <small class="error-text" id="emailError">
+       </small>
+      </div>
+      <div class="input-group">
+       <label for="phone">
+        Phone Number
+       </label>
+       <input id="phone" placeholder="+265..." type="tel"/>
+       <small class="error-text" id="phoneError">
+       </small>
+      </div>
+      <div class="input-group">
+       <label for="gender">
+        Gender
+       </label>
+       <select id="gender">
+        <option value="">
+         Select Gender
+        </option>
+        <option>
+         Male
+        </option>
+        <option>
+         Female
+        </option>
+        <option>
+         Prefer not to say
+        </option>
+       </select>
+      </div>
+      <div class="input-group">
+       <label for="dob">
+        Date of Birth
+       </label>
+       <input id="dob" type="date"/>
+      </div>
+     </div>
+     <h2 class="form-heading">
+      Professional Information
+     </h2>
+     <div class="form-grid">
+      <div class="input-group">
+       <label>
+        Occupation
+       </label>
+       <input id="occupation" placeholder="Your occupation" type="text"/>
+      </div>
+      <div class="input-group">
+       <label>
+        Organisation
+       </label>
+       <input id="organisation" placeholder="Company or Institution" type="text"/>
+      </div>
+      <div class="input-group">
+       <label>
+        Country
+       </label>
+       <input id="country" placeholder="Country" type="text"/>
+      </div>
+      <div class="input-group">
+       <label>
+        District / City
+       </label>
+       <input id="district" placeholder="District or City" type="text"/>
+      </div>
+      <div class="input-group">
+       <label>
+        Education Level
+       </label>
+       <select id="education">
+        <option>
+         Select
+        </option>
+        <option>
+         Secondary
+        </option>
+        <option>
+         Certificate
+        </option>
+        <option>
+         Diploma
+        </option>
+        <option>
+         Bachelor's Degree
+        </option>
+        <option>
+         Master's Degree
+        </option>
+        <option>
+         PhD
+        </option>
+       </select>
+      </div>
+     </div>
+     <h2 class="form-heading">
+      Account Security
+     </h2>
+     <div class="form-grid">
+      <div class="input-group">
+       <label>
+        Password
+       </label>
+       <div class="password-box">
+        <input id="password" placeholder="Create password" type="password"/>
+        <small class="error-text" id="passwordError">
+        </small>
+        <span class="toggle-password" onclick="togglePassword('password',this)">
+         👁️
+        </span>
+       </div>
+      </div>
+      <div class="input-group">
+       <label>
+        Confirm Password
+       </label>
+       <div class="password-box">
+        <input id="confirmPassword" placeholder="Confirm password" type="password"/>
+        <small class="error-text" id="confirmPasswordError">
+        </small>
+        <span class="toggle-password" onclick="togglePassword('confirmPassword',this)">
+         👁️
+        </span>
+       </div>
+      </div>
+     </div>
+     <button class="login-btn" id="registerBtn" type="submit">
+      Create Account
+     </button>
+     <div class="divider">
+      <span>
+       OR
+      </span>
+     </div>
+     <a class="register-btn" href="login.html">
+      Already have an account? Login
+     </a>
+    </form>
+   </div>
+  </div>
+  <script src="js/auth.js" type="module">
+  </script>
+ <script src="js/theme.js"></script>
+</body>
+</html>

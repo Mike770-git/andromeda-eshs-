@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Certificate | ANDROMEDA ESHS Academy
+  </title>
+  <style>
+   @page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:#10264d;font-family:Georgia,"Times New Roman",serif}.toolbar{position:fixed;top:18px;right:18px;z-index:10;display:flex;gap:8px}.toolbar button{border:0;border-radius:9px;padding:10px 14px;background:#071d49;color:#fff;font:700 11px Arial;cursor:pointer;box-shadow:0 8px 20px rgba(7,29,73,.16)}.sheet{width:min(1180px,calc(100% - 30px));aspect-ratio:1.414/1;margin:40px auto;background:#fff;position:relative;box-shadow:0 30px 80px rgba(7,29,73,.2);overflow:hidden;padding:42px}.sheet:before{content:"";position:absolute;inset:14px;border:2px solid #d4af37}.sheet:after{content:"";position:absolute;inset:23px;border:1px solid rgba(212,175,55,.6)}.corner{position:absolute;width:80px;height:80px;border:1px solid rgba(7,29,73,.12);border-radius:50%;z-index:1}.corner.a{left:-38px;top:-38px}.corner.b{right:-38px;bottom:-38px}.inner{position:relative;z-index:2;height:100%;border:1px solid #e4e8ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px}.logo{width:76px;height:76px;object-fit:contain}.eyebrow{font:900 9px Arial;letter-spacing:.28em;color:#9b7b17;margin-top:10px}.title{font:600 43px Georgia,serif;letter-spacing:.08em;margin:8px 0 0;color:#071d49}.subtitle{font:700 12px Arial;color:#69758a;letter-spacing:.22em;margin-top:4px}.presented{font:italic 14px Georgia;color:#657188;margin-top:19px}.name{font-size:37px;color:#071d49;border-bottom:1px solid #d4af37;padding:0 55px 6px;margin:8px 0 10px}.course-code{font:800 10px Arial;color:#9b7b17;letter-spacing:.16em;margin-top:5px}.course{font-size:19px;font-weight:bold;max-width:78%;margin:0 auto;color:#172238}.statement{font:12px Arial;color:#596273;max-width:720px;line-height:1.55;margin-top:8px}.meta{width:86%;display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:15px;margin-top:25px;font:9px Arial;color:#596273;align-items:end}.meta strong{display:block;color:#071d49;margin-top:4px}.signature{font-family:"Brush Script MT",cursive;font-size:22px;color:#071d49;border-bottom:1px solid #9ca5b3;padding:0 24px 3px;display:inline-block}.seal{position:absolute;right:45px;top:42px;width:82px;height:82px;border-radius:50%;border:2px solid #d4af37;display:grid;place-items:center;color:#9b7b17;font:900 8px Arial;letter-spacing:.08em;text-align:center;background:#fff}.footer-note{position:absolute;bottom:22px;left:0;right:0;font:7px Arial;color:#8991a2;letter-spacing:.1em}.verification{margin-top:7px;font:7px Arial;color:#9b7b17;letter-spacing:.12em}@media(max-width:760px){.toolbar{position:static;padding:10px;justify-content:center}.sheet{margin:10px auto;padding:26px 18px}.title{font-size:27px}.name{font-size:23px;padding:0 20px 5px}.course{font-size:14px}.meta{width:100%;grid-template-columns:1fr 1fr;font-size:8px}.seal{width:60px;height:60px;right:28px;top:28px;font-size:6px}.logo{width:56px;height:56px}}@media print{body{background:#fff}.toolbar{display:none}.sheet{width:297mm;height:210mm;margin:0;box-shadow:none}}
+  </style>
+ </head>
+ <body>
+  <div class="toolbar">
+   <button onclick="window.print()">
+    Print / Save PDF
+   </button>
+   <button onclick="history.back()">
+    Close
+   </button>
+  </div>
+  <div class="sheet">
+   <div class="corner a">
+   </div>
+   <div class="corner b">
+   </div>
+   <div class="seal">
+    ANDROMEDA
+    <br/>
+    ESHS
+    <br/>
+    ACADEMY
+   </div>
+   <div class="inner">
+    <img alt="ANDROMEDA ESHS Academy" class="logo" src="../logos/academy-logo.png"/>
+    <div class="eyebrow">
+     ANDROMEDA ESHS ACADEMY
+    </div>
+    <div class="title">
+     CERTIFICATE
+    </div>
+    <div class="subtitle">
+     OF PROFESSIONAL COMPLETION
+    </div>
+    <div class="presented">
+     This certificate is proudly presented to
+    </div>
+    <div class="name" id="studentName">
+     Loading…
+    </div>
+    <div class="course" id="courseName">
+     Professional Programme
+    </div>
+    <div class="course-code" id="courseCode">
+     —
+    </div>
+    <div class="statement">
+     For successfully completing the prescribed programme of study and meeting the Academy's assessment requirements.
+    </div>
+    <div class="verification" id="statusNote">
+     AUTHENTIC ACADEMY RECORD
+    </div>
+    <div class="meta">
+     <div>
+      Certificate Number
+      <strong id="certNumber">
+       —
+      </strong>
+     </div>
+     <div>
+      Issue Date
+      <strong id="issueDate">
+       —
+      </strong>
+     </div>
+     <div>
+      Final Assessment
+      <strong id="score">
+       —
+      </strong>
+     </div>
+     <div>
+      <span class="signature">
+       Academy Administration
+      </span>
+      <strong>
+       Authorised Signatory
+      </strong>
+     </div>
+    </div>
+    <div class="footer-note">
+     ANDROMEDA ESHS ACADEMY • PROFESSIONAL LEARNING • SAFETY • SUSTAINABILITY • EXCELLENCE
+    </div>
+   </div>
+  </div>
+  <script type="module">
+   import {supabase} from '../portal/js/supabase/supabase.js';const p=new URLSearchParams(location.search),number=p.get('number');const text=v=>String(v??'');async function load(){if(!number){document.getElementById('studentName').textContent='Certificate unavailable';return}const {data,error}=await supabase.from('certificates').select('*').eq('certificate_number',number).maybeSingle();if(error||!data){document.getElementById('studentName').textContent='Certificate unavailable';return}document.getElementById('studentName').textContent=text(data.student_name)||'Student';document.getElementById('courseName').textContent=text(data.course_name)||'Professional Programme';document.getElementById('certNumber').textContent=text(data.certificate_number)||'—';document.getElementById('issueDate').textContent=data.issue_date?new Date(data.issue_date).toLocaleDateString():'—';document.getElementById('score').textContent=data.assessment_score!=null?data.assessment_score+'%':'—';if(data.course_id){const {data:c}=await supabase.from('courses').select('course_code,academy_code,consult_code,certificate_template_url').eq('id',data.course_id).maybeSingle();if(c){document.getElementById('courseCode').textContent=c.academy_code||c.course_code||c.consult_code||'—';if(c.certificate_template_url){const sheet=document.querySelector('.sheet');sheet.style.backgroundImage=`url("${c.certificate_template_url}")`;sheet.style.backgroundSize='cover';sheet.style.backgroundPosition='center';}}}if(data.status==='revoked'){document.getElementById('statusNote').textContent='THIS CERTIFICATE HAS BEEN REVOKED';document.getElementById('statusNote').style.color='#b13f3f';}}load();
+  </script>
+ </body>
+</html>

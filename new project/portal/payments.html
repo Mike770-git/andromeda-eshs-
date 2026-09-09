@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Payments | ANDROMEDA ESHS ACADEMY
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/colors.css" rel="stylesheet"/>
+  <link href="css/dashboard.css" rel="stylesheet"/>
+  <style>
+   .pay-page{min-height:100vh;background:var(--bg);padding:28px}.pay-shell{width:min(1050px,100%);margin:auto}.pay-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.pay-top h1{font:700 30px 'Playfair Display',serif;color:var(--navy);margin:5px 0}.eyebrow{font-size:9px;letter-spacing:.18em;color:#9b7b17;font-weight:900}.back{background:var(--navy);color:#fff;padding:10px 14px;border-radius:9px;font-size:9px;font-weight:900}.pay-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.methods{display:grid;gap:10px;margin-top:16px}.method{border:1px solid #e4e9f0;border-radius:14px;padding:16px;background:linear-gradient(145deg,#fff,#fafbfd)}.method h3{margin:0;color:var(--navy);font-size:13px}.method p{margin:5px 0 0;font-size:10px;color:var(--muted);line-height:1.7}.account{margin-top:10px;padding:9px 10px;border-radius:8px;background:#f7efd1;color:var(--navy);font-size:9px;font-weight:800}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:9px;font-weight:800;color:var(--navy)}.field input,.field select{border:1px solid #dfe5ee;border-radius:9px;padding:10px 11px;font:inherit;font-size:10px;outline:none;background:#fbfcfe}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12)}.submit{border:0;background:var(--navy);color:#fff;padding:11px 15px;border-radius:9px;font-size:9px;font-weight:900;cursor:pointer;margin-top:14px}.status{font-size:9px;min-height:18px;margin-top:9px}.record{border:1px solid #e4e9f0;border-radius:12px;padding:14px;margin-top:10px}.record strong{font-size:11px;color:var(--navy)}.record small{display:block;margin-top:5px;color:var(--muted);font-size:9px;line-height:1.6}.pill{display:inline-flex;margin-top:8px;padding:5px 8px;border-radius:99px;background:#fff8e5;color:#9a7615;font-size:8px;font-weight:900;text-transform:uppercase}.pill.approved{background:#eef9f2;color:#28764b}.pill.rejected{background:#f9eeee;color:#b13f3f}
+@media(max-width:800px){.pay-page{padding:18px}.pay-top{align-items:flex-start;flex-direction:column}.pay-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+ </head>
+ <body>
+  <main class="pay-page">
+   <div class="pay-shell">
+    <div class="pay-top">
+     <div>
+      <div class="eyebrow">
+       COURSE PAYMENTS
+      </div>
+      <h1>
+       Payment &amp; Course Access
+      </h1>
+      <div style="font-size:11px;color:var(--muted)">
+       Submit your payment details for administrator verification. Course access is activated after approval.
+      </div>
+     </div>
+     <a class="back" href="dashboard.html">
+      ← Dashboard
+     </a>
+    </div>
+    <div class="pay-grid">
+     <section class="panel">
+      <div class="eyebrow">
+       PAYMENT METHODS
+      </div>
+      <h2 style="font:700 24px 'Playfair Display',serif;color:var(--navy);margin:5px 0">
+       How to Pay
+      </h2>
+      <div class="methods">
+       <div class="method">
+        <h3>
+         Airtel Money
+        </h3>
+        <p>
+         Send the course fee using the official Airtel Money account provided by the Academy.
+        </p>
+        <div class="account">
+         <span id="airtelNumber">
+          To be configured
+         </span>
+         <button class="copy-payment" data-target="airtelNumber" type="button">
+          Copy
+         </button>
+        </div>
+       </div>
+       <div class="method">
+        <h3>
+         TNM Mpamba
+        </h3>
+        <p>
+         Send the course fee using the official Mpamba account provided by the Academy.
+        </p>
+        <div class="account">
+         <span id="mpambaNumber">
+          To be configured
+         </span>
+         <button class="copy-payment" data-target="mpambaNumber" type="button">
+          Copy
+         </button>
+        </div>
+       </div>
+       <div class="method">
+        <h3>
+         Bank Transfer
+        </h3>
+        <p>
+         Use the Academy's official bank account and include your name and course in the payment reference.
+        </p>
+        <div class="account">
+         <span id="bankDetails">
+          To be configured
+         </span>
+         <button class="copy-payment" data-target="bankDetails" type="button">
+          Copy
+         </button>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section class="panel">
+      <div class="eyebrow">
+       SUBMIT PAYMENT
+      </div>
+      <h2 style="font:700 24px 'Playfair Display',serif;color:var(--navy);margin:5px 0">
+       Payment Confirmation
+      </h2>
+      <form id="paymentForm">
+       <div class="form-grid">
+        <div class="field full">
+         <label>
+          Course
+         </label>
+         <select id="courseId" required="">
+          <option value="">
+           Loading available courses…
+          </option>
+         </select>
+        </div>
+        <div class="field">
+         <label>
+          Amount Paid
+         </label>
+         <input id="amount" min="0" placeholder="e.g. 150000" required="" step="0.01" type="number"/>
+        </div>
+        <div class="field">
+         <label>
+          Payment Method
+         </label>
+         <select id="method" required="">
+          <option value="">
+           Select method
+          </option>
+          <option>
+           Airtel Money
+          </option>
+          <option>
+           TNM Mpamba
+          </option>
+          <option>
+           Bank Transfer
+          </option>
+         </select>
+        </div>
+        <div class="field full">
+         <label>
+          Transaction / Bank Reference
+         </label>
+         <input id="reference" maxlength="100" placeholder="Enter transaction reference" required=""/>
+        </div>
+       </div>
+       <button class="submit" id="submitBtn" type="submit">
+        Submit Payment for Verification
+       </button>
+       <div class="status" id="status">
+       </div>
+      </form>
+      <div style="border-top:1px solid #edf0f5;margin-top:20px;padding-top:16px">
+       <div class="eyebrow">
+        YOUR SUBMISSIONS
+       </div>
+       <div id="records">
+        <div style="font-size:9px;color:var(--muted);margin-top:10px">
+         Loading payment records…
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </div>
+  </main>
+  <script src="js/payments.js" type="module">
+  </script>
+ <script src="js/theme.js"></script>
+</body>
+</html>

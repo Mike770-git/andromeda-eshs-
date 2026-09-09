@@ -1,0 +1,41 @@
+/* ==========================================
+   ANDROMEDA BRAND COLORS
+========================================== */
+
+:root{
+
+    /* Brand Colors */
+
+    --primary-blue:#123B8A;
+    --secondary-blue:#0B2C6B;
+
+    --primary-green:#4CAF50;
+    --light-green:#9BD437;
+
+    --accent-orange:#F5A623;
+
+    /* Neutrals */
+
+    --white:#FFFFFF;
+    --background:#F8FAFC;
+
+    --text:#1F2937;
+    --paragraph:#6B7280;
+
+    --border:#E5E7EB;
+
+    /* Shadows */
+
+    --shadow-small:0 12px 30px rgba(0,0,0,.08);
+
+    --shadow-large:0 22px 50px rgba(0,0,0,.15);
+
+    /* Border Radius */
+
+    --radius:24px;
+
+    /* Transition */
+
+    --transition:.35s ease;
+
+}
