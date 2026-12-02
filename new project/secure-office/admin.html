@@ -89,7 +89,7 @@ body {
 
     display: block;
 
-    font-size: 9px;
+    font-size:13px;
 
     color: #D4AF37;
 
@@ -106,7 +106,7 @@ body {
 
     gap: 12px;
 
-    font-size: 11px;
+    font-size:13px;
 
 }
 
@@ -166,7 +166,7 @@ body {
 
 .admin-sidebar-title {
 
-    font-size: 9px;
+    font-size:13px;
 
     text-transform: uppercase;
 
@@ -206,7 +206,7 @@ body {
 
     font-family: inherit;
 
-    font-size: 11px;
+    font-size:13px;
 
     color: #596273;
 
@@ -282,7 +282,7 @@ body {
 
     color: #8991a2;
 
-    font-size: 11px;
+    font-size:13px;
 
 }
 
@@ -320,7 +320,7 @@ body {
 
 .admin-stat-label {
 
-    font-size: 10px;
+    font-size:13px;
 
     color: #8991a2;
 
@@ -393,7 +393,7 @@ body {
 
     font-family: inherit;
 
-    font-size: 10px;
+    font-size:13px;
 
     font-weight: 600;
 
@@ -451,7 +451,7 @@ body {
 
     color: #8991a2;
 
-    font-size: 10px;
+    font-size:13px;
 
     line-height: 1.6;
 
@@ -462,7 +462,7 @@ body {
 
     display: inline-block;
 
-    font-size: 8px;
+    font-size:13px;
 
     color: #D4AF37;
 
@@ -632,7 +632,7 @@ body {
 
     color: #D4AF37;
 
-    font-size: 9px;
+    font-size:13px;
 
     font-weight: 700;
 
@@ -658,7 +658,7 @@ body {
 
     color: #cbd3e2;
 
-    font-size: 10px;
+    font-size:13px;
 
 }
 
@@ -756,7 +756,7 @@ body {
 
     color: #8991a2;
 
-    font-size: 10px;
+    font-size:13px;
 
     line-height: 1.7;
 
@@ -801,7 +801,7 @@ body {
 
 .course-field label {
 
-    font-size: 10px;
+    font-size:13px;
 
     font-weight: 600;
 
@@ -824,7 +824,7 @@ body {
 
     font-family: inherit;
 
-    font-size: 10px;
+    font-size:13px;
 
     color: #071D49;
 
@@ -876,7 +876,7 @@ body {
 
     font-family: inherit;
 
-    font-size: 10px;
+    font-size:13px;
 
     font-weight: 600;
 
@@ -935,7 +935,7 @@ body {
 
     font-family: inherit;
 
-    font-size: 10px;
+    font-size:13px;
 
     font-weight: 600;
 
@@ -1077,7 +1077,7 @@ body {
 
     display: block;
 
-    font-size: 11px;
+    font-size:13px;
 
     color: #071D49;
 
@@ -1088,7 +1088,7 @@ body {
 
     margin: 4px 0 0;
 
-    font-size: 9px;
+    font-size:13px;
 
     color: #8991a2;
 
@@ -1161,7 +1161,7 @@ body {
 
     display: block;
 
-    font-size: 10px;
+    font-size:13px;
 
     color: #071D49;
 
@@ -1172,7 +1172,7 @@ body {
 
     margin: 4px 0 0;
 
-    font-size: 8px;
+    font-size:13px;
 
     color: #8991a2;
 
@@ -1195,7 +1195,7 @@ body {
 
     color: white;
 
-    font-size: 8px;
+    font-size:13px;
 
     font-weight: 600;
 
@@ -1288,7 +1288,7 @@ body {
 
     display: block;
 
-    font-size: 9px;
+    font-size:13px;
 
     color: #071D49;
 
@@ -1307,7 +1307,7 @@ body {
 
     margin-top: 3px;
 
-    font-size: 8px;
+    font-size:13px;
 
     color: #8991a2;
 
@@ -1371,18 +1371,97 @@ body {
     }
 
 }
-  </style>
+  
+/* Mobile administrator drawer — the full sidebar remains available on phones. */
+#adminSidebarBackdrop{display:none}
+@media(max-width:800px){
+  .admin-topbar{position:sticky;top:0;z-index:2100;gap:10px!important}
+  #adminMobileMenu{display:block!important;flex:0 0 40px}
+  .admin-topbar .admin-brand{flex:1;min-width:0}
+  .admin-topbar .admin-brand strong,.admin-topbar .admin-brand span{white-space:nowrap}
+  .admin-sidebar{position:fixed!important;left:0;top:70px;bottom:0;width:275px!important;height:calc(100vh - 70px)!important;z-index:2050;background:#fff;transform:translateX(-105%);transition:transform .28s ease;box-shadow:16px 0 40px rgba(7,29,73,.16);overflow-y:auto!important;border-right:1px solid #e4e8ef!important;border-bottom:0!important;padding:20px 15px!important}
+  .admin-sidebar.open{transform:translateX(0)}
+  .admin-nav{flex-direction:column!important;overflow:visible!important}
+  .admin-nav button{white-space:normal!important;width:100%;padding:13px 12px!important}
+  #adminSidebarBackdrop.show{display:block;position:fixed;inset:70px 0 0 0;background:rgba(4,19,47,.45);z-index:2040}
+  .admin-content{padding:20px 15px!important;width:100%}
+}
+@media(max-width:520px){.admin-topbar{padding:0 10px!important}.admin-brand img{width:36px;height:36px}.admin-brand strong{font-size:13px}.admin-brand span{font-size:11px}.admin-user>div:nth-child(2){display:none!important}.admin-avatar{width:32px;height:32px}.admin-sidebar{width:285px!important}}
+</style>
   <script src="https://unpkg.com/lucide@latest">
   </script>
   <style>
    .admin-content{overflow-x:hidden}.admin-sidebar{position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}.admin-nav button{transition:.2s}.admin-nav button:hover{transform:translateX(2px)}.admin-course{transition:.2s}.admin-course:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(7,29,73,.08)}@media(max-width:850px){.admin-layout{display:block}.admin-sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid #e9ecf2;padding:10px;overflow:auto}.admin-nav{flex-direction:row;overflow-x:auto}.admin-nav button{white-space:nowrap}.admin-content{padding:15px!important}.admin-stats{grid-template-columns:1fr!important}.admin-topbar{padding:0 14px!important}.admin-user small{display:none!important}}
   </style>
- </head>
+ <style>
+@media(max-width:800px){
+.admin-topbar{position:sticky!important;top:0!important;z-index:2100!important;gap:10px!important}
+#adminMobileMenu{display:block!important;flex:0 0 40px}
+.admin-sidebar{display:block!important;position:fixed!important;left:0!important;top:70px!important;bottom:0!important;width:275px!important;height:calc(100vh - 70px)!important;z-index:2050!important;transform:translateX(-105%)!important;transition:transform .28s ease!important;box-shadow:16px 0 40px rgba(7,29,73,.16)!important;overflow-y:auto!important;border-right:1px solid #e4e8ef!important;border-bottom:0!important;padding:20px 15px!important}
+.admin-sidebar.open{transform:translateX(0)!important}
+.admin-nav{flex-direction:column!important;overflow:visible!important}
+.admin-nav button{white-space:normal!important;width:100%!important;padding:13px 12px!important}
+#adminSidebarBackdrop.show{display:block!important;position:fixed!important;inset:70px 0 0 0!important;background:rgba(4,19,47,.45)!important;z-index:2040!important}
+body.admin-menu-open{overflow:hidden!important}
+.admin-content{padding:20px 15px!important;width:100%!important}
+}
+@media(max-width:520px){.admin-sidebar{width:285px!important}.admin-topbar{padding:0 10px!important}.admin-brand img{width:36px!important;height:36px!important}.admin-brand strong{font-size:13px!important}.admin-brand span{font-size:11px!important}}
+</style>
+<style>html.admin-auth-pending body{visibility:hidden!important}html.admin-auth-pending{background:#f5f7fb}</style><script>document.documentElement.classList.add("admin-auth-pending");</script><style id="v157RichEditorStyles">.rich-theme-preview.theme-classic{background:#fff!important}.rich-theme-preview.theme-modern{background:#f7f9fc!important;border-left:3px solid #071d49}.rich-theme-preview.theme-soft{background:#fffaf0!important;border:1px solid #f0e2b0}.rich-theme-preview.theme-focus{background:#f8fbff!important;box-shadow:inset 0 0 0 1px #e2ebf8}.rich-theme-preview.theme-academic{background:#fffaf0!important;border-left:3px solid #d4af37;font-family:Georgia,"Times New Roman",serif}.rich-theme-preview.theme-minimal{background:#fff!important;border-left:3px solid #d4af37}.quiz-theme-preview.theme-modern{background:#f7f9fc!important;border-left:3px solid #071d49}.quiz-theme-preview.theme-soft{background:#fffaf0!important;border:1px solid #f0e2b0}.quiz-theme-preview.theme-focus{background:#f8fbff!important}.quiz-theme-preview.theme-academic{background:#fffaf0!important;border-left:3px solid #d4af37;font-family:Georgia,"Times New Roman",serif}.quiz-theme-preview.theme-minimal{background:#fff!important;border-left:3px solid #d4af37}</style><style id="v160FinalTouchStyles">
+/* Full student-course preview */
+.course-modal.preview-mode{padding:8px;background:rgba(4,19,47,.62)}
+.course-modal.preview-mode .course-modal-card{width:min(1320px,100%);height:min(97vh,100%);max-height:97vh;border-radius:16px;overflow:hidden}
+.course-modal.preview-mode .course-modal-header{display:none}
+.course-modal.preview-mode .management-modal-body{height:100%;overflow:auto;padding:0}
+.admin-preview-back{touch-action:manipulation;border:1px solid #d9e0ea;background:#fff;color:#071D49;border-radius:9px;padding:9px 12px;font:800 12px Poppins,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 7px rgba(7,29,73,.05)}
+.admin-preview-back:hover{background:#f7f9fc;transform:translateY(-1px)}
+.admin-preview-chip{font-size:11px;letter-spacing:.14em;font-weight:900;color:#9b7b17;background:#fffaf0;border:1px solid #eadcae;border-radius:999px;padding:7px 10px}
+.admin-course-overview-preview{padding:22px;background:#f5f7fb}
+.admin-course-overview-preview .course-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.admin-course-overview-preview .course-hero{display:grid;grid-template-columns:42% 58%;min-height:340px;background:#fff;border:1px solid #e3e8ef;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(7,29,73,.08)}
+.admin-course-overview-preview .course-cover-wrap{background:linear-gradient(145deg,#061838,#123f80);min-height:340px}.admin-course-overview-preview .course-cover-wrap img{width:100%;height:100%;display:block;object-fit:cover}.admin-course-overview-preview .course-cover-fallback{height:100%;display:grid;place-items:center;color:#f2df9a}
+.admin-course-overview-preview .course-hero-content{padding:42px;display:flex;flex-direction:column;justify-content:center}.admin-course-overview-preview .course-category{font-size:13px;letter-spacing:.17em;color:#9b7b17;font-weight:900;text-transform:uppercase}.admin-course-overview-preview .course-hero-content h1{font:700 38px/1.18 'Playfair Display',serif;color:#071D49;margin:9px 0 13px}.admin-course-overview-preview .course-hero-content p{font-size:13px;line-height:1.8;color:#68758a}.admin-course-overview-preview .course-status{display:inline-flex;align-self:flex-start;margin-top:13px;padding:6px 10px;border-radius:99px;background:#eef9f2;color:#28764b;font-size:12px;font-weight:900;letter-spacing:.1em}.admin-course-overview-preview .course-navigation{display:flex;justify-content:space-between;gap:10px;margin:14px 0}.admin-course-overview-preview .course-introduction{margin-top:18px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(7,29,73,.06)}.admin-course-overview-preview .course-introduction h2{font:700 25px 'Playfair Display',serif;color:#071D49;margin:0 0 8px}.admin-course-overview-preview .course-introduction p{font-size:13px;color:#68758a;line-height:1.8}.admin-course-overview-preview .course-button{border:0;background:#071D49;color:#fff;padding:12px 16px;border-radius:9px;font:800 13px Poppins,Arial,sans-serif;cursor:pointer;margin-top:10px}
+/* Make the selected content theme visibly affect the editor itself. */
+.andromeda-rich-editor .rich-canvas.rich-live-theme{background:#fff;transition:background .18s ease,border .18s ease,box-shadow .18s ease,font-family .18s ease}
+.andromeda-rich-editor .rich-canvas.rich-live-theme.theme-modern{background:#f7f9fc;border-left:4px solid #071D49;padding-left:18px}
+.andromeda-rich-editor .rich-canvas.rich-live-theme.theme-soft{background:#fffaf0;border:1px solid #f0e2b0;border-radius:10px}
+.andromeda-rich-editor .rich-canvas.rich-live-theme.theme-focus{background:#f8fbff;box-shadow:inset 0 0 0 1px #e2ebf8,0 8px 24px rgba(7,29,73,.05)}
+.andromeda-rich-editor .rich-canvas.rich-live-theme.theme-academic{background:#fff;border:1px solid #ddd7c5;border-radius:10px;font-family:Georgia,'Times New Roman',serif;box-shadow:0 8px 24px rgba(60,45,20,.05)}
+.andromeda-rich-editor .rich-canvas.rich-live-theme.theme-minimal{background:#fff;border-left:3px solid #d4af37;padding-left:18px}
+.rich-theme-preview{display:flex;flex-direction:column;gap:5px}.rich-theme-preview>strong{font-size:12px}.rich-theme-sample{display:grid;gap:2px;padding:7px 8px;border-radius:6px;border:1px solid rgba(7,29,73,.08);background:rgba(255,255,255,.75)}.rich-theme-sample b{font-size:11px;color:#071D49}.rich-theme-sample span,.rich-theme-sample i{font-size:10px;color:#596273}.rich-theme-preview.theme-modern .rich-theme-sample{border-left:3px solid #071D49}.rich-theme-preview.theme-soft .rich-theme-sample{background:#fff8df}.rich-theme-preview.theme-focus .rich-theme-sample{box-shadow:0 4px 12px rgba(7,29,73,.08)}.rich-theme-preview.theme-academic .rich-theme-sample{font-family:Georgia,'Times New Roman',serif}.rich-theme-preview.theme-minimal .rich-theme-sample{border-left:3px solid #d4af37}.rich-theme-preview>span{font-size:11px;color:#8991a2}
+.rich-theme-preview.theme-classic{background:#fff!important}.rich-theme-preview.theme-modern{background:#f7f9fc!important;border-left:4px solid #071d49!important}.rich-theme-preview.theme-soft{background:#fffaf0!important;border:1px solid #f0e2b0!important;border-radius:7px}.rich-theme-preview.theme-focus{background:#f8fbff!important;box-shadow:inset 0 0 0 1px #e2ebf8}.rich-theme-preview.theme-academic{background:#fff!important;border:1px solid #ddd7c5!important;font-family:Georgia,'Times New Roman',serif}.rich-theme-preview.theme-minimal{background:#fff!important;border-left:3px solid #d4af37!important}
+.andromeda-rich-editor .rich-toolbar button[data-action="image"]{display:inline-flex;align-items:center;gap:5px}.andromeda-rich-editor .rich-toolbar button[data-action="image"] svg{display:block;flex:0 0 auto}
+@media(max-width:800px){.course-modal.preview-mode{padding:0}.course-modal.preview-mode .course-modal-card{height:100vh;max-height:100vh;border-radius:0}.admin-course-overview-preview{padding:14px}.admin-course-overview-preview .course-top{align-items:flex-start;flex-direction:column}.admin-course-overview-preview .course-top .course-back{width:100%}.admin-course-overview-preview .course-hero{grid-template-columns:1fr;min-height:0}.admin-course-overview-preview .course-cover-wrap{min-height:230px}.admin-course-overview-preview .course-hero-content{padding:28px 22px}.admin-course-overview-preview .course-hero-content h1{font-size:29px}.admin-course-overview-preview .course-navigation{flex-direction:column}.admin-preview-chip{align-self:flex-start}.course-modal.preview-mode .learning-layout{min-height:calc(100vh - 160px)} }
+</style>
+<style id="v167QuizAndContentPreviewStyles">.management-modal.preview-mode .quiz-options{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}.management-modal.preview-mode .quiz-option{display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;box-sizing:border-box!important;padding:13px 16px!important;border:1px solid #dce4ef!important;border-radius:14px!important;background:#fff!important;white-space:normal!important;overflow-wrap:anywhere!important}.management-modal.preview-mode .quiz-option-letter{display:inline-flex!important;flex:0 0 36px!important;width:36px!important;height:36px!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;border:2px solid #c8d4e4!important;background:#f3f6fb!important;color:#18345e!important;font-weight:850!important}.management-modal.preview-mode .quiz-wrapper{padding:clamp(14px,3vw,24px);border-radius:16px}.management-modal.preview-mode .quiz-question{margin:0 0 16px;padding:16px;border:1px solid #e8edf4;border-radius:14px;background:#fff}.management-modal.preview-mode .quiz-theme-academic .quiz-question{font-family:Georgia,'Times New Roman',serif;background:#fffdf8}.management-modal.preview-mode .quiz-theme-soft .quiz-question{background:#fffaff;border-color:#e5ddf4}.management-modal.preview-mode .quiz-theme-modern .quiz-question{border-left:4px solid #315f9c}.management-modal.preview-mode .quiz-theme-focus .quiz-question{box-shadow:0 8px 24px rgba(7,29,73,.06)}</style>
+
+<style id="v170ForceVerticalQuizOptions">
+/* V17.0: vertical answer rows in admin editor and student-course preview; no colour changes. */
+.management-modal .quiz-options,
+.management-modal.preview-mode .quiz-options,
+.management-modal .quiz-wrapper.quiz-layout-horizontal .quiz-options,
+.management-modal.preview-mode .quiz-wrapper.quiz-layout-horizontal .quiz-options {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  justify-content:flex-start !important; grid-template-columns:none !important;
+  gap:10px !important; width:100% !important; min-width:0 !important;
+}
+.management-modal .quiz-options > .quiz-option,
+.management-modal .quiz-options > label,
+.management-modal.preview-mode .quiz-options > .quiz-option,
+.management-modal.preview-mode .quiz-options > label {
+  display:flex !important; float:none !important; width:100% !important; max-width:100% !important;
+  min-width:0 !important; box-sizing:border-box !important; white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+</style>
+
+</head>
  <body>
   <!-- =====================================
      TOPBAR
 ===================================== -->
   <header class="admin-topbar">
+   <button id="adminMobileMenu" type="button" aria-label="Open administrator menu" style="display:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;width:40px;height:40px;border-radius:8px;cursor:pointer;font-size:20px">☰</button>
    <div class="admin-brand">
     <img alt="ANDROMEDA" src="../logos/academy-logo.png"/>
     <div>
@@ -1394,12 +1473,12 @@ body {
      </span>
     </div>
    </div>
-   <div class="admin-user" style="display:flex;align-items:center;gap:12px;"><button id="adminNotificationBtn" type="button" title="Notifications" style="position:relative;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:14px;">♢<span id="adminNotificationBadge" style="position:absolute;right:-4px;top:-5px;min-width:16px;height:16px;border-radius:99px;background:#D4AF37;color:#071D49;font-size:8px;font-weight:900;display:grid;place-items:center;">0</span></button>
+   <div class="admin-user" style="display:flex;align-items:center;gap:12px;"><button id="adminNotificationBtn" type="button" title="Notifications" style="position:relative;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:14px;">♢<span id="adminNotificationBadge" style="position:absolute;right:-4px;top:-5px;min-width:16px;height:16px;border-radius:99px;background:#D4AF37;color:#071D49;font-size:13px;font-weight:900;display:grid;place-items:center;">0</span></button>
     <div style="text-align:right;">
      <span id="adminUserName" style="display:block;">
       Administrator
      </span>
-     <small id="adminUserEmail" style="display:block;font-size:8px;opacity:.75;">
+     <small id="adminUserEmail" style="display:block;font-size:13px;opacity:.75;">
       Admin account
      </small>
     </div>
@@ -1414,7 +1493,7 @@ body {
                 border-radius:7px;
                 cursor:pointer;
                 font-family:inherit;
-                font-size:8px;
+                font-size:13px;
             " type="button">
      Logout
     </button>
@@ -1424,6 +1503,7 @@ body {
      MAIN LAYOUT
 ===================================== -->
   <div class="admin-layout">
+   <div id="adminSidebarBackdrop" aria-hidden="true"></div>
    <!-- SIDEBAR -->
    <aside class="admin-sidebar">
     <div class="admin-sidebar-title">
@@ -1451,6 +1531,7 @@ body {
        Students
       </span>
      </button>
+     
      <button id="paymentsNavBtn" type="button">
       <i data-lucide="credit-card">
       </i>
@@ -1649,40 +1730,56 @@ body {
             Course Code
            </label>
            <input id="courseCode" placeholder="e.g. ESHS-001" type="text"/>
-           <div class="course-field">
-            <label for="courseAcademyCode">
-             Academy Certificate Code
-            </label>
-            <input id="courseAcademyCode" placeholder="e.g. AEA-OSH-001" type="text"/>
-           </div>
-           <div class="course-field">
-            <label for="courseConsultCode">
-             Consult Code
-            </label>
-            <input id="courseConsultCode" placeholder="e.g. AEC-OSH-001" type="text"/>
-           </div>
-           <div class="course-field">
-            <label for="coursePrice">
-             Course Price (MWK)
-            </label>
-            <input id="coursePrice" min="0" placeholder="e.g. 30000" step="1" type="number"/>
-           </div>
-           <div class="course-field full">
-            <label for="certificateTemplate">
-             Certificate Design Template (PNG/JPG)
-            </label>
-            <input accept="image/png,image/jpeg" id="certificateTemplate" type="file"/>
-            <small style="font-size:8px;color:#8991a2">
-             Upload the designer's certificate background when it is ready. The system keeps student details dynamic.
-            </small>
-           </div>
+          </div>
+          <div class="course-field full">
+           <label for="courseIsActive" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input id="courseIsActive" type="checkbox" checked style="width:18px;height:18px;accent-color:#2E8B57"/>
+            <span>Course is Active / Available to Students</span>
+           </label>
+           <small style="font-size:13px;color:#8991a2">Turn this off while the course is still being prepared. Inactive courses remain in Admin but are hidden and inaccessible to students.</small>
+          </div>
+          <div class="course-field full">
+           <label for="courseIsFree" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input id="courseIsFree" type="checkbox" style="width:18px;height:18px;accent-color:#2E8B57"/>
+            <span>Make this a Free Course</span>
+           </label>
+           <small style="font-size:13px;color:#8991a2">Free courses require no payment or approval. Both Academy and Consult certificate options can still be configured.</small>
+          </div>
+          <div class="course-field">
+           <label for="courseAcademyCode">
+            Academy Certificate Code
+           </label>
+           <input id="courseAcademyCode" placeholder="e.g. AEA-OSH-001" type="text"/>
+          </div>
+          <div class="course-field">
+           <label for="courseConsultCode">
+            Consult Code
+           </label>
+           <input id="courseConsultCode" placeholder="e.g. AEC-OSH-001" type="text"/>
+          </div>
+          <div class="course-field">
+           <label for="coursePrice">
+            Course Price (MWK)
+           </label>
+           <input id="coursePrice" min="0" placeholder="e.g. 30000" step="1" type="number"/>
+          </div>
+          <div class="course-field full">
+           <label for="certificateAcademyTemplate">Academy Certificate Template (PNG, JPG, JPEG)</label>
+           <input id="certificateAcademyTemplate" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"/>
+           <small style="font-size:13px;color:#8991a2">Upload the complete Academy certificate artwork for this course. The uploaded design remains intact; only the student name, certificate number, date and fresh QR are added.</small>
+          </div>
+          <div class="course-field full">
+           <label for="certificateConsultTemplate">Consult Certificate Template (PNG, JPG, JPEG)</label>
+           <input id="certificateConsultTemplate" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"/>
+           <small style="font-size:13px;color:#8991a2">Upload the complete Consult certificate artwork for this course. The system uses this template only when Consult (AEC) is selected.</small>
           </div>
           <div class="course-field full">
            <label for="courseCoverUrl">
             Course Cover Page / Cover Image URL
            </label>
            <input id="courseCoverUrl" placeholder="https://..." type="url"/>
-           <small style="font-size:8px;color:#8991a2">Add the cover image URL used on the Academy course page.</small>
+           <div style="margin-top:8px"><input id="courseCoverFile" type="file" accept="image/*"/><small style="display:block;font-size:12px;color:#8991a2;margin-top:5px">Optional: upload a course cover image (maximum 5 MB). Uploaded image takes priority over the URL.</small></div>
+           <small style="font-size:13px;color:#8991a2">Add the cover image URL or upload a picture used on the Academy course page.</small>
           </div>
           <div class="course-field full">
            <label for="courseDescription">
@@ -1730,9 +1827,120 @@ body {
       </form>
      </div>
     </div>
-   </main>
+</main>
   </div>
-  <script src="admin.js" type="module">
+  <script src="admin.js?v=18.2" type="module">
   </script>
  </body>
 </html>
+
+<style id="v161MobileModalSafety">
+/* V16.1: modal close controls remain visible and tappable on every viewport. */
+.course-close-btn{position:relative;z-index:20;flex:0 0 38px;min-width:38px;min-height:38px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;}
+#closeStudentsManager,#closeAdminSettings{position:sticky!important;top:0;z-index:30;flex:0 0 38px;min-width:38px!important;min-height:38px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;}
+@media(max-width:650px){
+  .course-modal{padding:8px!important;align-items:flex-start!important;}
+  .course-modal-card{width:100%!important;max-width:100%!important;max-height:calc(100vh - 16px)!important;margin:0!important;overflow:auto!important;}
+  .course-modal-header{position:sticky!important;top:0!important;z-index:25!important;min-height:82px!important;padding:18px 16px!important;}
+  .course-modal-header>div:first-child{min-width:0!important;padding-right:8px!important;}
+  .course-close-btn{position:sticky!important;top:0!important;background:#17356b!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 2px 8px rgba(0,0,0,.16)!important;}
+  .management-modal-body{overflow:visible!important;}
+  #closeStudentsManager,#closeAdminSettings{background:#eef2f9!important;box-shadow:0 2px 8px rgba(7,29,73,.12)!important;}
+}
+@media(max-width:420px){
+  .course-modal-header{padding:14px 12px!important;}
+  .course-modal-header h2{font-size:18px!important;}
+  .course-modal-header p{font-size:12px!important;}
+  .course-close-btn{width:40px!important;height:40px!important;min-width:40px!important;}
+}
+</style>
+
+<style id="v162UniversalModalClose">
+/* V16.2 — universal popup close control. It is deliberately outside the
+   replaceable modal body so every admin popup has a visible X on phones. */
+#universalManagementClose{
+  position:fixed!important;
+  top:14px!important;
+  right:14px!important;
+  z-index:100000!important;
+  width:46px!important;
+  height:46px!important;
+  min-width:46px!important;
+  min-height:46px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  border-radius:12px!important;
+  background:#071D49!important;
+  color:#fff!important;
+  font:700 30px/1 Arial,sans-serif!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)!important;
+  cursor:pointer!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
+#universalManagementClose:hover{background:#0b2c6b!important;transform:translateY(-1px)}
+@media(max-width:650px){
+  #universalManagementClose{top:10px!important;right:10px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;font-size:29px!important}
+  .course-modal.show #universalManagementClose{display:grid!important}
+}
+</style>
+
+<style id="v162UniversalModalClose">
+/* V16.2 — universal admin popup close control. */
+#universalManagementClose{
+  position:fixed!important;top:14px!important;right:14px!important;z-index:100000!important;
+  width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+  display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:12px!important;
+  background:#071D49!important;color:#fff!important;font:700 30px/1 Arial,sans-serif!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)!important;cursor:pointer!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+#universalManagementClose:hover{background:#0b2c6b!important;transform:translateY(-1px)}
+@media(max-width:650px){#universalManagementClose{top:10px!important;right:10px!important;width:46px!important;height:46px!important;font-size:29px!important}}
+</style>
+
+<style id="v168VerticalOptionsFix">
+/* Admin question editor: A, B, C and D are always separate full-width rows. */
+.managed-question > div:has(> .managed-option-a) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+}
+.managed-question .managed-option-a,
+.managed-question .managed-option-b,
+.managed-question .managed-option-c,
+.managed-question .managed-option-d {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+.management-modal.preview-mode .quiz-options,
+.management-modal.preview-mode .quiz-wrapper .quiz-options {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+.management-modal.preview-mode .quiz-option {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+</style>
+
+<style id="v168AdminAllChoiceRows">
+.managed-q-row .mq-a,.managed-q-row .mq-b,.managed-q-row .mq-c,.managed-q-row .mq-d,
+.course-module .option-a,.course-module .option-b,.course-module .option-c,.course-module .option-d {
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+.managed-q-row > div:has(.mq-a),.course-module .module-question-options {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+}
+</style>

@@ -13,21 +13,17 @@ This release preserves the approved premium design and adds the requested client
    - `airtelNumber`
    - `bankDetails`
    The payment page already has working copy controls and payment-reference submission.
-6. When the graphic designer supplies a certificate design, an administrator can attach a PNG/JPG certificate background from the course card using **Certificate Design**. The system then overlays the live student name, course, code, certificate number, date and score.
+6. When the graphic designer supplies a certificate design, an administrator can upload a PNG/JPG/WEBP certificate background. The system analyses the artwork with QR detection + OCR, keeps the artwork as the fixed background, adds only the live student name/course/code/number/date and generates a fresh verification QR, then creates the finished PDF automatically.
 7. Vacancies are managed from the administrator **Vacancies** tab. Each vacancy can be published with a Google Forms application URL. Published vacancies appear on `vacancies.html`.
 
 ## Course catalogue
 
 The public catalogue contains the 17 courses, prices, contact hours and codes supplied for this release, in the supplied order.
 
-## Revision Quiz
+## Learning completion order
+The Academy learning flow is: course modules and module quizzes -> Final Assessment -> Course Evaluation -> Certificate Package. The 17 mandatory rating statements and 3 optional free-response questions in the client course evaluation document are implemented. Certificate issuance is blocked in the admin panel until the student's evaluation is submitted.
 
-The administrator retains the **60-question bank**. Students see a fresh random selection of 20 questions from that bank. The selected 20 are kept together for the student's current attempt so the questions cannot change between display and marking.
-
-### Learning completion order
-The Academy learning flow is intentionally: course modules and module quizzes -> Revision Quiz -> Final Assessment -> Course Evaluation -> Certificate Package. The 17 mandatory rating statements and 3 optional free-response questions in the client course evaluation document are implemented. Certificate issuance is blocked in the admin panel until the student's evaluation is submitted.
-
-Run the latest `supabase_final_setup.sql` after deployment so the `course_evaluations` table and its RLS policies are created.
+Run the latest `supabase_final_setup.sql` after deployment so the `course_evaluations`, `learning_progress`, `notifications` and certificate-storage structures are created.
 
 ## Final deployment corrections
 - Partners & Collaborators section now has a premium card treatment matching the homepage.
@@ -46,4 +42,24 @@ Run the latest `supabase_final_setup.sql` after deployment so the `course_evalua
 Run the complete `supabase_final_setup.sql` in the Supabase SQL Editor. This creates the `vacancies`, `course_evaluations`, `learning_progress`, `notifications` and `payment-proofs` structures/policies and applies the approved course order. The website has a friendly fallback if vacancies have not yet been created, but the SQL should still be run for the full system to work.
 
 ### Email notification activation
-The first FormSubmit destination email used by the site may require FormSubmit's one-time activation/confirmation. The registration notification goes to `androconsult@yahoo.com`; certificate messages are sent to the student's registered email address.
+The registration-success message and certificate message are sent through FormSubmit to the relevant email address. The first destination may require FormSubmit's one-time activation/confirmation. Supabase Auth is also used for the official email-verification flow; enable email confirmation in the Supabase Authentication settings if students must verify before login. Certificate emails contain the direct finished PDF download link.
+
+## Free Course Feature
+- Admin can mark any course as a Free Course when creating or editing it.
+- Published free courses require only a registered Academy learner account; no payment or administrator approval is required.
+- The public website includes an Explore Free Courses call-to-action and a dedicated free-course catalogue.
+- Registered learners are automatically enrolled in a free course when they first open it.
+- Free courses can contain normal learning modules and module quizzes.
+- Free courses end with a completion message that encourages learners to explore assessed professional programmes.
+- Free courses skip payment/approval but use the same final assessment, evaluation and certificate stages as professional courses.
+- Paid-course payment selection excludes free courses.
+- Run the updated `supabase_final_setup.sql` after deploying this version to add the `is_free` field, public free-course discovery policy, and certificate protection trigger.
+
+## V14 final certificate changes
+- Each course has separate Academy (AEA) and Consult (AEC) certificate template slots.
+- Certificate number format is code-based, e.g. `AEA-OSH-2026-001` or `AEC-OSH-2026-001`; the separate CODE line is no longer printed.
+- Student names use Pinyon Script; date and certificate number retain the existing professional detail font.
+- Free courses use the same assessment/evaluation/certificate journey and do not require payment.
+- The admin mobile drawer is layered above management overlays so its buttons remain visible and clickable.
+- Existing V13 single certificate templates are migrated into the Academy slot automatically.
+- For the already-deployed V14/V14.1 database, run `V14.2-CERTIFICATE-INTELLIGENCE-FINAL.sql` once. Do not rerun V13, V14, or the older V14.1 migrations.

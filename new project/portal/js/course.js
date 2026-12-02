@@ -50,6 +50,8 @@ const errorBackButton =
 
 const startCourseBtn =
     document.getElementById("startCourseBtn");
+const courseAccessStatus = document.getElementById("courseAccessStatus");
+const courseAccessMessage = document.getElementById("courseAccessMessage");
 const courseCoverFallback = document.getElementById("courseCoverFallback");
 
 
@@ -213,63 +215,6 @@ async function loadCourse() {
 
 
         // ==================================
-        // VERIFY ENROLLMENT
-        // ==================================
-
-        const enrollmentResult =
-            await supabase
-                .from("enrollments")
-                .select(
-                    "id, course_id, status"
-                )
-                .eq(
-                    "student_id",
-                    user.id
-                )
-                .eq(
-                    "course_id",
-                    courseId
-                )
-                .eq(
-                    "status",
-                    "active"
-                )
-                .maybeSingle();
-
-
-        if (enrollmentResult.error) {
-
-            throw enrollmentResult.error;
-
-        }
-
-
-        const enrollment =
-            enrollmentResult.data;
-
-
-        console.log(
-            "Enrollment:",
-            enrollment
-        );
-
-
-        // ==================================
-        // NOT ENROLLED
-        // ==================================
-
-        if (!enrollment) {
-
-            showError(
-                "You are not currently enrolled in this course."
-            );
-
-            return;
-
-        }
-
-
-        // ==================================
         // GET COURSE
         // ==================================
 
@@ -284,7 +229,11 @@ async function loadCourse() {
                     icon,
                     cover_url,
                     price,
-                    status
+                    status,
+                    is_free,
+                    is_active,
+                    duration,
+                    level
                 `)
                 .eq(
                     "id",
@@ -317,13 +266,29 @@ async function loadCourse() {
         if (!course) {
 
             showError(
-                "The course could not be found."
+                "The course could not be found or is currently unavailable."
             );
 
             return;
 
         }
+        if (course.is_active === false) {
+            showError("This course is currently inactive while the Academy prepares its learning content. Please check back later.");
+            return;
+        }
 
+        // Free courses are automatically enrolled for authenticated learners.
+        let enrollmentResult = await supabase.from("enrollments").select("id, course_id, status").eq("student_id", user.id).eq("course_id", courseId).eq("status", "active").maybeSingle();
+        if (enrollmentResult.error) throw enrollmentResult.error;
+        if (!enrollmentResult.data && course.is_free) {
+            const freeEnrollment = await supabase.from("enrollments").insert({student_id:user.id, course_id:courseId, status:"active"}).select("id,course_id,status").single();
+            if (freeEnrollment.error) throw freeEnrollment.error;
+            enrollmentResult = freeEnrollment;
+        }
+        if (!enrollmentResult.data) {
+            showError("You are not currently enrolled in this course.");
+            return;
+        }
 
         // ==================================
         // DISPLAY COURSE
@@ -353,6 +318,17 @@ async function loadCourse() {
                 course.description ||
                 "Continue your professional learning journey with this course.";
 
+        }
+
+        if (courseAccessStatus) {
+            courseAccessStatus.textContent = course.is_free ? "FREE ACCESS" : "APPROVED ACCESS";
+            courseAccessStatus.style.background = course.is_free ? "#eef9f2" : "#eef9f2";
+            courseAccessStatus.style.color = "#28764b";
+        }
+        if (courseAccessMessage) {
+            courseAccessMessage.textContent = course.is_free
+                ? "This free programme is open to registered Academy learners. No payment or administrator approval is required."
+                : "Your access has been verified for this programme.";
         }
 
 

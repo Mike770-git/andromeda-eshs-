@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="../css/colors.css" rel="stylesheet"/>
   <link href="../css/animations.css" rel="stylesheet"/>
-  <link href="css/portal.css" rel="stylesheet"/>
+  <link href="css/portal.css?v=16.7" rel="stylesheet"/>
  </head>
  <body>
   <div class="register-page">
@@ -31,11 +31,25 @@
      </h2>
      <div class="form-grid">
       <div class="input-group">
-       <label for="fullname">
-        Full Name
+       <label for="firstName">
+        First Name
        </label>
-       <input id="fullname" placeholder="Enter your full name" type="text"/>
-       <small class="error-text" id="fullnameError">
+       <input id="firstName" placeholder="Enter your first name" type="text"/>
+       <small class="error-text" id="firstNameError">
+       </small>
+      </div>
+      <div class="input-group">
+       <label for="middleName">
+        Middle Name <span style="font-weight:400;opacity:.7;">(Optional)</span>
+       </label>
+       <input id="middleName" placeholder="Enter your middle name" type="text"/>
+      </div>
+      <div class="input-group">
+       <label for="lastName">
+        Last Name
+       </label>
+       <input id="lastName" placeholder="Enter your last name" type="text"/>
+       <small class="error-text" id="lastNameError">
        </small>
       </div>
       <div class="input-group">
@@ -182,7 +196,7 @@
     </form>
    </div>
   </div>
-  <script src="js/auth.js" type="module">
+  <script src="js/auth.js?v=15.7" type="module">
   </script>
  <script src="js/theme.js"></script>
 </body>

@@ -8,13 +8,57 @@ import { supabase }
 from "./supabase/supabase.js";
 console.log("AUTH JS LOADED SUCCESSFULLY");
 
+
+async function submitRegistrationEmail(recipient, payload) {
+    const email = String(recipient || "").trim();
+    if (!email) return false;
+    const endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(email);
+    const body = { ...payload, _captcha: false, _template: "table", _replyto: payload.email || email };
+    let serviceRejected = false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+            const response = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(body),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (response.ok) {
+                let result=null; try{result=await response.json();}catch(_){}
+                if(result?.success===false){serviceRejected=true;continue;}
+                return true;
+            }
+        } catch (_) {
+            clearTimeout(timer);
+        }
+        await new Promise(resolve => setTimeout(resolve, 900));
+    }
+    if(serviceRejected) return false;
+    try {
+        const frameName = "andromeda_registration_" + Date.now();
+        const iframe = document.createElement("iframe");
+        iframe.name = frameName; iframe.style.display = "none"; document.body.appendChild(iframe);
+        const form = document.createElement("form");
+        form.method = "POST"; form.action = "https://formsubmit.co/" + encodeURIComponent(email); form.target = frameName; form.style.display = "none";
+        Object.entries(body).forEach(([key,value]) => { const input=document.createElement("input"); input.type="hidden"; input.name=key; input.value=String(value ?? ""); form.appendChild(input); });
+        document.body.appendChild(form); form.submit();
+        setTimeout(()=>{form.remove();iframe.remove();},12000);
+        return true;
+    } catch (_) { return false; }
+}
+
 // =========================================
 // GET FORM ELEMENTS
 // =========================================
 
 const registerForm = document.getElementById("registerForm");
 
-const fullname = document.getElementById("fullname");
+const firstName = document.getElementById("firstName");
+const middleName = document.getElementById("middleName");
+const lastName = document.getElementById("lastName");
 const email = document.getElementById("email");
 const phone = document.getElementById("phone");
 const gender = document.getElementById("gender");
@@ -81,25 +125,24 @@ function setInvalid(input, errorId, message) {
 }
 
 // =========================================
-// FULL NAME
+// NAME FIELDS
 // =========================================
 
-fullname.addEventListener("input", () => {
-
-    if (fullname.value.trim().length >= 3) {
-
-        setValid(fullname, "fullnameError");
-
-    } else {
-
-        setInvalid(
-            fullname,
-            "fullnameError",
-            "Enter your full name."
-        );
-
+function validateRequiredName(input, errorId, message) {
+    if (input.value.trim().length >= 2) {
+        setValid(input, errorId);
+        return true;
     }
+    setInvalid(input, errorId, message);
+    return false;
+}
 
+firstName.addEventListener("input", () => {
+    validateRequiredName(firstName, "firstNameError", "Enter your first name.");
+});
+
+lastName.addEventListener("input", () => {
+    validateRequiredName(lastName, "lastNameError", "Enter your last name.");
 });
 
 // =========================================
@@ -215,6 +258,15 @@ registerForm.addEventListener(
 
         try {
 
+            const first = firstName.value.trim();
+            const middle = middleName.value.trim();
+            const last = lastName.value.trim();
+            if (!validateRequiredName(firstName, "firstNameError", "Enter your first name.") ||
+                !validateRequiredName(lastName, "lastNameError", "Enter your last name.")) {
+                throw new Error("Please enter your first name and last name.");
+            }
+            const fullName = [first, middle, last].filter(Boolean).join(" ");
+
             // =====================================
             // CREATE AUTH ACCOUNT
             // =====================================
@@ -235,7 +287,16 @@ registerForm.addEventListener(
                     data: {
 
                         full_name:
-                            fullname.value.trim(),
+                            fullName,
+
+                        first_name:
+                            first,
+
+                        middle_name:
+                            middle || null,
+
+                        last_name:
+                            last,
 
                         phone:
                             phone.value.trim(),
@@ -279,7 +340,23 @@ registerForm.addEventListener(
 
 
             console.log("User created:",data);
-            try{await fetch("https://formsubmit.co/ajax/androconsult@yahoo.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:`New Academy Student Registration — ${fullname.value.trim()}`,name:fullname.value.trim(),email:email.value.trim(),message:`A new student has registered for ANDROMEDA ESHS ACADEMY.\n\nName: ${fullname.value.trim()}\nEmail: ${email.value.trim()}\nPhone: ${phone.value.trim()}\nLocation: ${district.value.trim()}\nOccupation: ${occupation.value.trim()}\nOrganisation: ${organisation.value.trim()}`,_captcha:"false"})});}catch(err){console.warn("Registration notification email failed:",err)}
+            // Supabase Auth sends the official verification email when email confirmation is enabled.
+            // This additional FormSubmit message gives the learner a clear registration-success notice.
+            const studentRegistrationEmailSent = await submitRegistrationEmail(email.value.trim(), {
+                _subject:"ANDROMEDA ESHS ACADEMY — Registration Successful",
+                name:fullName,
+                email:email.value.trim(),
+                message:`Your ANDROMEDA ESHS ACADEMY registration was successful.\n\nIf email verification is enabled for the Academy, please also follow the verification link sent by Supabase before logging in.\n\nStudent name: ${fullName}`
+            });
+            if(!studentRegistrationEmailSent) console.warn("Student registration email could not be confirmed by FormSubmit.");
+
+            const adminRegistrationEmailSent = await submitRegistrationEmail("androconsult@yahoo.com", {
+                _subject:`New Academy Student Registration — ${fullName}`,
+                name:fullName,
+                email:email.value.trim(),
+                message:`A new student has registered for ANDROMEDA ESHS ACADEMY.\n\nName: ${fullName}\nEmail: ${email.value.trim()}\nPhone: ${phone.value.trim()}\nLocation: ${district.value.trim()}\nOccupation: ${occupation.value.trim()}\nOrganisation: ${organisation.value.trim()}`
+            });
+            if(!adminRegistrationEmailSent) console.warn("Registration notification email could not be confirmed by FormSubmit.");
 
             if (!data.user) {
                 throw new Error("The account could not be created. Please try again.");

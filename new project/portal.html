@@ -222,6 +222,12 @@
      </div>
     </div>
    </section>
+   <section style="padding-top:0!important;padding-bottom:40px!important">
+    <div class="container" style="text-align:center">
+     <a id="portalFreeCoursesButton" class="btn-secondary" href="free-courses.html?from=portal" style="font-weight:800">Explore Free Courses →</a>
+     <p style="margin:8px 0 0;color:#69758a;font-size:13px">Free learning • No payment required • Certificate available after successful completion</p>
+    </div>
+   </section>
    <!-- ==========================================
      LEARNING JOURNEY
 ========================================== -->
@@ -312,10 +318,10 @@
        </div>
        <div class="journey-content">
         <h3>
-         Revision Quiz
+         Final Assessment
         </h3>
         <p>
-         Revise using the complete course question bank before the final assessment.
+         Complete the final assessment to demonstrate your competence.
         </p>
        </div>
       </div>
@@ -325,10 +331,10 @@
        </div>
        <div class="journey-content">
         <h3>
-         Final Assessment
+         Course Evaluation
         </h3>
         <p>
-         Complete the final examination to demonstrate your competence.
+         Share your learning experience to help us continuously improve our programmes.
         </p>
        </div>
       </div>
@@ -341,20 +347,7 @@
          Professional Certificate
         </h3>
         <p>
-         Receive your professional certificate after successfully completing the programme.
-        </p>
-       </div>
-      </div>
-      <div class="journey-step">
-       <div class="journey-circle">
-        9
-       </div>
-       <div class="journey-content">
-        <h3>
-         Course Evaluation
-        </h3>
-        <p>
-         Share your learning experience to help us continuously improve our programmes.
+         Receive your professional certificate after successfully completing the programme and administrator issuance.
         </p>
        </div>
       </div>
@@ -509,7 +502,7 @@
   <script src="js/app.js">
   </script>
   <script>
-   document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('publicMenu'),m=document.getElementById('publicMobile');if(b&&m)b.addEventListener('click',()=>m.classList.toggle('open'));const els=document.querySelectorAll('.reveal,.fade-up,.fade-left,.fade-right');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});els.forEach(e=>io.observe(e));});
+   document.addEventListener('DOMContentLoaded',()=>{const els=document.querySelectorAll('.reveal,.fade-up,.fade-left,.fade-right');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});els.forEach(e=>io.observe(e));}else{els.forEach(e=>e.classList.add('show'));}});
   </script>
  </body>
 </html>

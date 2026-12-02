@@ -9,6 +9,22 @@ import { supabase }
 from "./supabase/supabase.js";
 
 
+
+// If the learner is already authenticated, do not allow the login page to become
+// a misleading dead-end after Back/Forward navigation.
+async function redirectExistingStudentSession() {
+    try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data?.session) return;
+        const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.session.user.id).maybeSingle();
+        if (["student","super_student"].includes(String(profile?.role || "").toLowerCase().trim())) {
+            window.location.replace("dashboard.html");
+        }
+    } catch (_) {}
+}
+redirectExistingStudentSession();
+window.addEventListener("pageshow", event => { if (event.persisted) redirectExistingStudentSession(); });
+
 // ==========================================
 // PASSWORD TOGGLE
 // ==========================================
@@ -80,6 +96,11 @@ if (loginForm) {
                     .getElementById("password")
                     .value;
 
+
+            const loginBtn = document.getElementById("loginBtn");
+            const loginMessage = document.getElementById("loginMessage");
+            if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = "Signing in…"; }
+            if (loginMessage) loginMessage.textContent = "";
 
             try {
 
@@ -158,17 +179,17 @@ if (loginForm) {
                         .toLowerCase()
                         .trim();
 
-                if (role !== "student") {
+                if (!["student", "super_student"].includes(role)) {
                     await supabase.auth.signOut();
                     throw new Error(
                         "This login page is for student accounts only."
                     );
                 }
 
-                alert("Login successful. Welcome to your learning portal.");
-                window.location.href = window.location.pathname.includes("/portal/")
+                if (loginMessage) { loginMessage.style.color = "#28764b"; loginMessage.textContent = "Login successful. Opening your dashboard…"; }
+                window.location.replace(window.location.pathname.includes("/portal/")
                     ? "dashboard.html"
-                    : "portal/dashboard.html";
+                    : "portal/dashboard.html");
 
 
             } catch (error) {
@@ -179,9 +200,8 @@ if (loginForm) {
                 );
 
 
-                alert(
-                    error.message
-                );
+                if (loginMessage) { loginMessage.style.color = "#b13f3f"; loginMessage.textContent = error.message || "Unable to sign in."; } else { alert(error.message || "Unable to sign in."); }
+                if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = "Sign In"; }
 
             }
 

@@ -6,6 +6,25 @@
 
 console.log("LEARNING JS LOADED");
 
+// Allow a learner to deselect a selected multiple-choice answer by tapping it again.
+(function enableRadioDeselect(){
+    let wasChecked = false;
+    document.addEventListener("pointerdown", function(event){
+        const option = event.target && event.target.closest ? event.target.closest('.quiz-option') : null;
+        const input = option ? option.querySelector('input[type="radio"]') : (event.target && event.target.matches && event.target.matches('input[type="radio"]') ? event.target : null);
+        wasChecked = !!(input && input.checked);
+    }, true);
+    document.addEventListener("click", function(event){
+        const input = event.target && event.target.matches && event.target.matches('input[type="radio"]') ? event.target : null;
+        if (!input || !wasChecked) { wasChecked = false; return; }
+        event.preventDefault();
+        input.checked = false;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        wasChecked = false;
+    }, true);
+})();
+
+
 
 // ==========================================
 // SUPABASE
@@ -416,46 +435,23 @@ function escapeHTML(value) {
 // FORMAT CONTENT
 // ==========================================
 
+function sanitizeLearningHTML(html) {
+    const parser=new DOMParser(); const doc=parser.parseFromString(String(html||""),"text/html");
+    doc.querySelectorAll("script,style,iframe,object,embed,form,input,textarea,button,link,meta").forEach(el=>el.remove());
+    doc.querySelectorAll("*").forEach(el=>[...el.attributes].forEach(attr=>{const n=attr.name.toLowerCase();if(n.startsWith("on")||n==="srcdoc")el.removeAttribute(attr.name);if((n==="href"||n==="src")&&/^javascript:/i.test(attr.value))el.removeAttribute(attr.name);}));
+    return doc.body.innerHTML;
+}
 function formatContent(content) {
-
-    if (!content) {
-
-        return `
-
-            <p>
-                Course content for this module
-                will be added soon.
-            </p>
-
-        `;
-
+    if(!content)return "<p>Course content for this module will be added soon.</p>";
+    let raw=String(content);
+    if(/&lt;\/?(?:div|p|ul|ol|li|table|tbody|tr|td|h[1-6])(?:[ >]|&gt;)/i.test(raw)){ const decoder=document.createElement('textarea'); decoder.innerHTML=raw; raw=decoder.value; }
+    if(/<[a-z][\s\S]*>/i.test(raw)){
+        const themeMatch=raw.match(/class=[\"'][^\"']*andromeda-content-theme[^\"']*theme-([a-z]+)[^\"']*[\"']/i);
+        const theme=["classic","modern","soft","focus","academic","minimal"].includes((themeMatch?.[1]||"classic").toLowerCase())?(themeMatch?.[1]||"classic").toLowerCase():"classic";
+        let inner=raw.replace(/^\s*<div[^>]*class=[\"'][^\"']*andromeda-content-theme[^\"']*[\"'][^>]*>/i,"").replace(/<\/div>\s*$/i,"");
+        inner=sanitizeLearningHTML(inner); return `<div class="andromeda-content-theme theme-${theme}">${inner}</div>`;
     }
-
-    const safe =
-        escapeHTML(content);
-
-    return safe
-
-        .replace(
-            /\r?\n\r?\n/g,
-            "</p><p>"
-        )
-
-        .replace(
-            /\r?\n/g,
-            "<br>"
-        )
-
-        .replace(
-            /^/,
-            "<p>"
-        )
-
-        .replace(
-            /$/,
-            "</p>"
-        );
-
+    return `<div class="andromeda-content-theme theme-classic"><p>${escapeHTML(raw).replace(/\r?\n\r?\n/g,"</p><p>").replace(/\r?\n/g,"<br>")}</p></div>`;
 }
 
 
@@ -536,77 +532,11 @@ function buildSections() {
     );
 
 
-    // ======================================
-    // QUESTION BANK
-    // ======================================
-
-    sections.push({
-
-        id:
-            "revision-quiz",
-
-        type:
-            "revision-quiz",
-
-        title:
-            "Revision Quiz"
-
-    });
-
-
-    // ======================================
-    // FINAL ASSESSMENT
-    // ======================================
-
-    sections.push({
-
-        id:
-            "final-assessment",
-
-        type:
-            "final-assessment",
-
-        title:
-            "Final Assessment"
-
-    });
-
-
-    // ======================================
-    // EVALUATION
-    // ======================================
-
-    sections.push({
-
-        id:
-            "evaluation",
-
-        type:
-            "evaluation",
-
-        title:
-            "Course Evaluation"
-
-    });
-
-
-    // ======================================
-    // CERTIFICATE
-    // ======================================
-
-    sections.push({
-
-        id:
-            "certificate",
-
-        type:
-            "certificate",
-
-        title:
-            "Certificate Package"
-
-    });
-
+    // Every course follows the same assessed journey. Free courses simply skip payment;
+    // they still provide Final Assessment, Course Evaluation and the certificate stage.
+    sections.push({ id: "final-assessment", type: "final-assessment", title: "Final Assessment" });
+    sections.push({ id: "evaluation", type: "evaluation", title: "Course Evaluation" });
+    sections.push({ id: "certificate", type: "certificate", title: "Certificate Package" });
 
     console.log(
         "Sections built:",
@@ -946,6 +876,36 @@ async function loadModuleQuiz(moduleId) {
 
 
 // ==========================================
+// VIDEO PLAYER
+// ==========================================
+function youtubeVideoId(url){try{const u=new URL(String(url||""));if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||(u.pathname.startsWith("/shorts/")?u.pathname.split("/")[2]:u.pathname.split("/embed/")[2]);}catch(_){}return "";}
+function renderLearningVideo(video){const id=youtubeVideoId(video.youtube_url);const safeTitle=escapeHTML(video.title||"Video Lesson");if(!id)return `<a class="resource-card" href="${escapeHTML(video.youtube_url||"#")}" target="_blank" rel="noopener noreferrer"><div class="resource-icon">▶️</div><div class="resource-info"><div class="resource-title">${safeTitle}</div><div class="resource-type">Watch video</div></div></a>`;return `<div class="learning-video-card" style="background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:10px;margin-top:10px"><div style="font-weight:800;color:#071D49;font-size:13px;margin:0 0 8px">${safeTitle}</div><div style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;border-radius:10px;background:#000"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0" title="${safeTitle}" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#071D49;font-weight:700">Open on YouTube ↗</a></div>`;}
+
+// Turn long rich-text module content into accessible reading pages without changing saved HTML.
+function initializeModuleContentPager(){
+    const root=document.querySelector('#moduleContentReader .andromeda-content-theme');
+    if(!root || root.dataset.pagerReady==='1') return;
+    const nodes=[...root.childNodes].filter(n=>!(n.nodeType===Node.TEXT_NODE&&!n.textContent.trim()));
+    if(nodes.length<5) { root.classList.add('learning-content-prose'); return; }
+    const original=document.createDocumentFragment(); nodes.forEach(n=>original.appendChild(n.cloneNode(true)));
+    const groups=[]; let current=[];
+    const targetSize=Math.max(3,Math.ceil(nodes.length/3));
+    nodes.forEach((node,index)=>{current.push(node.cloneNode(true));if(current.length>=targetSize && groups.length<2){groups.push(current);current=[];}});
+    if(current.length) groups.push(current);
+    if(groups.length<2){root.classList.add('learning-content-prose');return;}
+    root.innerHTML=''; root.classList.add('learning-content-prose'); root.dataset.pagerReady='1';
+    const pages=document.createElement('div'); pages.className='learning-content-pages';
+    groups.forEach((group,index)=>{const page=document.createElement('section');page.className='learning-content-page';page.dataset.page=String(index);group.forEach(n=>page.appendChild(n));page.hidden=index!==0;pages.appendChild(page);});
+    const controls=document.createElement('div');controls.className='learning-page-controls';
+    controls.innerHTML='<button type="button" class="learning-page-prev" disabled>← Previous</button><span class="learning-page-count">Page 1 of '+groups.length+'</span><button type="button" class="learning-page-next">Next page →</button>';
+    root.append(pages,controls);
+    let active=0;
+    const show=(next)=>{active=Math.max(0,Math.min(groups.length-1,next));pages.querySelectorAll('.learning-content-page').forEach((el,i)=>el.hidden=i!==active);controls.querySelector('.learning-page-prev').disabled=active===0;controls.querySelector('.learning-page-next').disabled=active===groups.length-1;controls.querySelector('.learning-page-count').textContent=`Page ${active+1} of ${groups.length}`;pages.scrollIntoView?.({behavior:'smooth',block:'nearest'});};
+    controls.querySelector('.learning-page-prev').addEventListener('click',()=>show(active-1));controls.querySelector('.learning-page-next').addEventListener('click',()=>show(active+1));
+    let touchX=0;pages.addEventListener('touchstart',e=>{touchX=e.changedTouches[0]?.clientX||0;},{passive:true});pages.addEventListener('touchend',e=>{const dx=(e.changedTouches[0]?.clientX||touchX)-touchX;if(Math.abs(dx)>70)show(active+(dx<0?1:-1));},{passive:true});
+}
+
+// ==========================================
 // RENDER MODULE
 // ==========================================
 
@@ -991,37 +951,7 @@ function renderModule(module) {
                         function(video) {
 
                             return `
-
-                                <a
-                                    class="resource-card"
-                                    href="${escapeHTML(
-                                        video.youtube_url
-                                    )}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-
-                                    <div class="resource-icon">
-                                        ▶️
-                                    </div>
-
-                                    <div class="resource-info">
-
-                                        <div class="resource-title">
-                                            ${escapeHTML(
-                                                video.title ||
-                                                "Video Lesson"
-                                            )}
-                                        </div>
-
-                                        <div class="resource-type">
-                                            Watch video
-                                        </div>
-
-                                    </div>
-
-                                </a>
-
+                                ${renderLearningVideo(video)}
                             `;
 
                         }
@@ -1111,31 +1041,8 @@ function renderModule(module) {
     // FALLBACK
     // ======================================
 
-    const resourcesFallback =
-
-        videos.length === 0 &&
-        documents.length === 0
-
-        ? `
-
-            <div class="lesson-placeholder">
-
-                <h3>
-                    📌 Additional Resources
-                </h3>
-
-                <p>
-                    Videos and supporting documents
-                    for this module can be added from
-                    the academy administration system.
-                </p>
-
-            </div>
-
-        `
-
-        : "";
-
+    // Extra-resource guidance is for administrators only; students see no placeholder.
+    const resourcesFallback = "";
 
     // ======================================
     // MODULE
@@ -1169,7 +1076,7 @@ function renderModule(module) {
                     📖 Module Content
                 </h3>
 
-                <div>
+                <div id="moduleContentReader" class="module-content-reader">
 
                     ${formatContent(
                         module.content
@@ -1230,6 +1137,12 @@ function renderModule(module) {
 // RENDER QUIZ
 // ==========================================
 
+function quizThemeFromDescription(description){const m=String(description||"").match(/\[\[ANDROMEDA_QUIZ_THEME:(classic|modern|soft|focus|academic|minimal)\]\]/i);return m?m[1].toLowerCase():"classic";}
+function quizLayoutFromDescription(description){return "vertical";}
+function quizMarkerFromDescription(description){return "circle";}
+function quizOptionClasses(description){return "quiz-layout-vertical";}
+function quizDescriptionClean(description){return String(description||"").replace(/\[\[ANDROMEDA_QUIZ_THEME:(?:classic|modern|soft|focus|academic|minimal)\]\]\s*/ig,"").replace(/\[\[ANDROMEDA_OPTION_LAYOUT:(?:vertical|horizontal)\]\]\s*/ig,"").replace(/\[\[ANDROMEDA_OPTION_MARKER:(?:circle|letters)\]\]\s*/ig,"").trim();}
+
 function renderQuiz(quizData) {
 
     if (!quizData) {
@@ -1259,6 +1172,8 @@ function renderQuiz(quizData) {
 
     const questions =
         quizData.questions || [];
+    const quizTheme = quizThemeFromDescription(assessment.description);
+    const quizDescription = quizDescriptionClean(assessment.description);
 
 
     if (questions.length === 0) {
@@ -1275,8 +1190,7 @@ function renderQuiz(quizData) {
                 </h4>
 
                 <p>
-                    This quiz has been created,
-                    but no questions have been added yet.
+                    This quiz is not available yet. Please continue with the learning materials currently available in this course.
                 </p>
 
             </div>
@@ -1301,7 +1215,7 @@ function renderQuiz(quizData) {
 
     return `
 
-        <div class="quiz-wrapper">
+        <div class="quiz-wrapper quiz-theme-${quizTheme} ${quizOptionClasses(assessment.description)}">
 
             <div class="quiz-header">
 
@@ -1313,13 +1227,13 @@ function renderQuiz(quizData) {
                 </h3>
 
                 ${
-                    assessment.description
+                    quizDescription
 
                     ? `
 
                         <p>
                             ${escapeHTML(
-                                assessment.description
+                                quizDescription
                             )}
                         </p>
 
@@ -1377,7 +1291,7 @@ function renderQuiz(quizData) {
 
                                 </h4>
 
-                                <div class="quiz-options">
+                                <div class="quiz-options" style="display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;width:100%!important;gap:10px!important;">
 
                                     ${renderQuizOption(
                                         question,
@@ -1437,6 +1351,30 @@ function renderQuiz(quizData) {
 }
 
 
+// Allow a learner to clear a selected multiple-choice answer by tapping it again.
+// This is delegated so it applies to both module quizzes and the final assessment.
+if (!window.__andromedaRadioDeselectBound) {
+    window.__andromedaRadioDeselectBound = true;
+    const previouslyCheckedRadio = new WeakMap();
+    document.addEventListener("pointerdown", event => {
+        const option = event.target.closest?.('.quiz-option');
+        const radio = option?.querySelector('input[type="radio"]');
+        if (radio) previouslyCheckedRadio.set(radio, radio.checked);
+    }, true);
+    document.addEventListener("click", event => {
+        const option = event.target.closest?.('.quiz-option');
+        const radio = option?.querySelector('input[type="radio"]');
+        if (!radio) return;
+        const wasChecked = previouslyCheckedRadio.get(radio) === true;
+        previouslyCheckedRadio.delete(radio);
+        if (wasChecked) {
+            event.preventDefault();
+            radio.checked = false;
+            radio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+    }, true);
+}
+
 // ==========================================
 // QUIZ OPTION
 // ==========================================
@@ -1457,6 +1395,7 @@ function renderQuizOption(
 
         <label
             class="quiz-option"
+            style="display:flex!important;flex:0 0 100%!important;flex-direction:row!important;align-items:flex-start!important;gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;float:none!important;white-space:normal!important;overflow-wrap:anywhere!important;"
         >
 
             <input
@@ -1467,11 +1406,11 @@ function renderQuizOption(
                 value="${letter}"
             >
 
-            <span class="quiz-option-letter">
+            <span class="quiz-option-letter" style="display:inline-flex;flex:0 0 36px;align-items:center;justify-content:center;margin-right:0;min-width:36px;width:36px;height:36px;box-sizing:border-box;">
                 ${letter}
             </span>
 
-            <span class="quiz-option-text">
+            <span class="quiz-option-text" style="display:inline-block;min-width:0;flex:1;">
                 ${escapeHTML(text)}
             </span>
 
@@ -2178,7 +2117,7 @@ async function loadFinalAssessment() {
                 assessment,
 
             questions:
-                shuffleArray(questionsResult.data || []).slice(0, 20)
+                shuffleArray(questionsResult.data || []).slice(0, 50)
 
         };
 
@@ -2231,9 +2170,7 @@ async function renderFinalAssessment() {
                     </h3>
 
                     <p>
-                        The final assessment has not
-                        yet been made available by
-                        the academy administrator.
+                        The final assessment is not available yet. Please continue with the learning materials currently available in this course.
                     </p>
 
                 </div>
@@ -2309,16 +2246,16 @@ async function renderFinalAssessment() {
                 )}
             </h2>
 
-            <div class="lesson-placeholder">
+            <div class="lesson-placeholder quiz-wrapper quiz-theme-${quizThemeFromDescription(assessment.description)} ${quizOptionClasses(assessment.description)}">
 
                 ${
-                    assessment.description
+                    quizDescriptionClean(assessment.description)
 
                     ? `
 
                         <p>
                             ${escapeHTML(
-                                assessment.description
+                                quizDescriptionClean(assessment.description)
                             )}
                         </p>
 
@@ -2328,7 +2265,7 @@ async function renderFinalAssessment() {
                 }
 
                 <p>
-                    Revision questions:
+                    Assessment questions:
                     <strong>
                         ${questions.length}
                     </strong>
@@ -2346,7 +2283,7 @@ async function renderFinalAssessment() {
             </div>
 
 
-            <div class="quiz-wrapper">
+            <div class="quiz-wrapper ${quizOptionClasses(assessment.description)}">
 
                 <form
                     id="finalAssessmentForm"
@@ -2468,11 +2405,11 @@ function renderFinalOption(
                 value="${letter}"
             >
 
-            <span class="quiz-option-letter">
+            <span class="quiz-option-letter" style="display:inline-flex;flex:0 0 36px;align-items:center;justify-content:center;margin-right:0;min-width:36px;width:36px;height:36px;box-sizing:border-box;">
                 ${letter}
             </span>
 
-            <span class="quiz-option-text">
+            <span class="quiz-option-text" style="display:inline-block;min-width:0;flex:1;">
                 ${escapeHTML(text)}
             </span>
 
@@ -2900,9 +2837,7 @@ async function submitFinalAssessment(form) {
                 </p>
 
                 <p>
-                    Your certificate will become
-                    available once it has been issued
-                    by the academy administrator.
+                    Your certificate will appear here once it is ready.
                 </p>
 
             </div>
@@ -3013,64 +2948,15 @@ async function loadStudentCertificate() {
 
     try {
 
-        const result =
-            await supabase
-
-                .from("certificates")
-
-                .select(`
-                    id,
-                    student_id,
-                    student_name,
-                    student_email,
-                    course_id,
-                    course_name,
-                    assessment_id,
-                    assessment_score,
-                    pass_mark,
-                    certificate_number,
-                    issue_date,
-                    status,
-                    revoked_at,
-                    revoked_reason,
-                    created_at,
-                    updated_at
-                `)
-
-                .eq(
-                    "student_id",
-                    currentUser.id
-                )
-
-                .eq(
-                    "course_id",
-                    courseId
-                )
-
-                .order(
-                    "created_at",
-                    {
-                        ascending: false
-                    }
-                )
-
-                .limit(1);
-
-
-        if (result.error) {
-
-            console.error(
-                "Certificate loading error:",
-                result.error
-            );
-
-            return null;
-
-        }
-
-
-        const certificates =
-            result.data || [];
+        const certFields=`id,student_id,student_name,student_email,course_id,course_name,assessment_id,assessment_score,pass_mark,certificate_number,certificate_code,certificate_file_url,issue_date,status,revoked_certificate_number,revoked_at,revoked_reason,created_at,updated_at`;
+        const email=String(currentUser.email||"").trim();
+        const [byId,byEmail]=await Promise.all([
+            supabase.from("certificates").select(certFields).eq("student_id",currentUser.id).eq("course_id",courseId).order("created_at",{ascending:false}).limit(1),
+            email ? supabase.from("certificates").select(certFields).ilike("student_email",email).eq("portal_delivery_enabled",true).eq("course_id",courseId).order("created_at",{ascending:false}).limit(1) : Promise.resolve({data:[],error:null})
+        ]);
+        if(byId.error){ console.error("Certificate loading error:",byId.error); return null; }
+        if(byEmail.error){ console.error("Certificate email fallback error:",byEmail.error); return null; }
+        const certificates=Array.from(new Map([...(byId.data||[]),...(byEmail.data||[])].map(c=>[c.id,c])).values()).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 
 
         if (
@@ -3254,9 +3140,7 @@ async function renderCertificatePackage() {
                     </p>
 
                     <p>
-                        Once the academy administrator
-                        issues your certificate, it will
-                        automatically appear here.
+                        Your certificate will appear here when it is ready.
                     </p>
 
                     <div
@@ -3272,7 +3156,7 @@ async function renderCertificatePackage() {
                             Certificate status:
                         </strong>
 
-                        Pending administrator issuance
+                        Pending issuance
 
                     </div>
 
@@ -3729,31 +3613,14 @@ async function renderCertificatePackage() {
                 </div>
 
 
-                <!-- ================================= -->
-                <!-- FUTURE DOWNLOAD AREA -->
-                <!-- ================================= -->
-
-                <div
-                    style="
-                        margin-top:20px;
-                        padding:18px;
-                        border-radius:10px;
-                        border:1px dashed #d1d5db;
-                    "
-                >
-
-                    <h4>
-                        📄 Certificate Document
-                    </h4>
-
-                    <p>
-                        Your certificate has been
-                        officially issued. The downloadable
-                        certificate document will appear
-                        here once the academy administrator
-                        attaches the certificate file.
-                    </p>
-
+                <div style="margin-top:20px;padding:18px;border-radius:12px;border:1px solid #e5e9f0;background:#fbfcfe">
+                    <h4 style="margin:0;color:#071D49">📄 Certificate Document</h4>
+                    <p style="font-size:13px;color:#68758a;line-height:1.7">Your finished certificate is available as a PDF. You can view it in its original template design or download the PDF.</p>
+                    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
+                        <a href="../secure-office/certificate.html?number=${encodeURIComponent(certificateNumber)}&from=student" target="_blank" rel="noopener" class="course-button" style="text-decoration:none">View Certificate</a>
+                        ${certificate.certificate_file_url && String(certificate.status||"").toLowerCase()!=="revoked" ? `<a href="${escapeHTML(certificate.certificate_file_url)}" download class="course-button" style="text-decoration:none;background:#f3ead0;color:#7d6415!important">Download PDF</a>` : `<a href="../secure-office/certificate.html?number=${encodeURIComponent(certificateNumber)}&from=student" class="course-button" style="text-decoration:none;background:#f3ead0;color:#7d6415!important">Download PDF</a>`}
+                        <button type="button" class="course-button" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+                    </div>
                 </div>
 
             </div>
@@ -3827,7 +3694,7 @@ async function loadEvaluation() {
 }
 
 function evaluationOptions(name, selected) {
-    return [1,2,3,4,5].map(v => `<label style="display:flex;align-items:center;gap:7px;font-size:11px;color:#435066;cursor:pointer"><input type="radio" name="${name}" value="${v}" ${Number(selected)===v?"checked":""} required> ${v}</label>`).join("");
+    return [1,2,3,4,5].map(v => `<label style="display:flex;align-items:center;gap:7px;font-size:13px;color:#435066;cursor:pointer"><input type="radio" name="${name}" value="${v}" ${Number(selected)===v?"checked":""} required> ${v}</label>`).join("");
 }
 
 async function renderEvaluation() {
@@ -3854,7 +3721,7 @@ async function renderEvaluation() {
           <div class="lesson-placeholder" style="background:#eef9f2">
             <h3>Evaluation Submitted</h3>
             <p>Thank you. Your feedback has been recorded and the course evaluation is complete.</p>
-            <p style="font-size:11px;color:#68758a">Your certificate can now be reviewed and issued by the Academy administrator.</p>
+            <p style="font-size:13px;color:#68758a">Your certificate can now be reviewed and issued by the Academy administrator.</p>
           </div>
         </div>`;
     }
@@ -3862,7 +3729,7 @@ async function renderEvaluation() {
     const ratings = existing?.ratings || {};
     const rows = evaluationQuestions.map((q,i) => `
       <div style="padding:16px 0;border-bottom:1px solid #edf0f5">
-        <div style="font-size:12px;font-weight:600;color:#1b2940;margin-bottom:10px">${i+1}. ${escapeHTML(q)}</div>
+        <div style="font-size:13px;font-weight:600;color:#1b2940;margin-bottom:10px">${i+1}. ${escapeHTML(q)}</div>
         <div style="display:flex;gap:18px;flex-wrap:wrap">${evaluationOptions(`q${i+1}`, ratings[`q${i+1}`])}</div>
       </div>`).join("");
 
@@ -3870,24 +3737,24 @@ async function renderEvaluation() {
       <div class="lesson-content">
         <div class="lesson-number">COURSE EVALUATION</div>
         <h2>Course Evaluation</h2>
-        <p style="font-size:11px;color:#68758a;line-height:1.7">Your feedback is important to us. This evaluation helps Andromeda ESHS Academy assess the effectiveness of the training and continuously improve the learning experience. Please answer honestly based on your experience.</p>
-        <div style="margin:18px 0;padding:14px;border-radius:12px;background:#f8fafc;font-size:10px;color:#68758a">Rating scale: 1 Very Poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent</div>
+        <p style="font-size:13px;color:#68758a;line-height:1.7">Your feedback is important to us. This evaluation helps Andromeda ESHS Academy assess the effectiveness of the training and continuously improve the learning experience. Please answer honestly based on your experience.</p>
+        <div style="margin:18px 0;padding:14px;border-radius:12px;background:#f8fafc;font-size:13px;color:#68758a">Rating scale: 1 Very Poor · 2 Poor · 3 Fair · 4 Good · 5 Excellent</div>
         <form id="courseEvaluationForm">
           ${rows}
           <div style="padding-top:20px">
             <h3 style="color:#071d49">Learning and Application</h3>
-            <p style="font-size:10px;color:#8991a2">Rate each statement from 1–5 using the scale above.</p>
+            <p style="font-size:13px;color:#8991a2">Rate each statement from 1–5 using the scale above.</p>
           </div>
           <div style="margin-top:18px;padding-top:10px;border-top:1px solid #edf0f5">
-            <label style="display:block;font-size:11px;font-weight:600;margin:14px 0 6px">18. What was the most valuable thing you learned from this course?</label>
-            <textarea name="q18" rows="3" style="width:100%;padding:11px;border:1px solid #dfe4ec;border-radius:9px;font:inherit;font-size:11px"></textarea>
-            <label style="display:block;font-size:11px;font-weight:600;margin:14px 0 6px">19. What aspect of the course could be improved?</label>
-            <textarea name="q19" rows="3" style="width:100%;padding:11px;border:1px solid #dfe4ec;border-radius:9px;font:inherit;font-size:11px"></textarea>
-            <label style="display:block;font-size:11px;font-weight:600;margin:14px 0 6px">20. What additional topics would you like Andromeda ESHS Academy to offer?</label>
-            <textarea name="q20" rows="3" style="width:100%;padding:11px;border:1px solid #dfe4ec;border-radius:9px;font:inherit;font-size:11px"></textarea>
+            <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 6px">18. What was the most valuable thing you learned from this course?</label>
+            <textarea name="q18" rows="3" style="width:100%;padding:11px;border:1px solid #dfe4ec;border-radius:9px;font:inherit;font-size:13px"></textarea>
+            <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 6px">19. What aspect of the course could be improved?</label>
+            <textarea name="q19" rows="3" style="width:100%;padding:11px;border:1px solid #dfe4ec;border-radius:9px;font:inherit;font-size:13px"></textarea>
+            <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 6px">20. What additional topics would you like Andromeda ESHS Academy to offer?</label>
+            <textarea name="q20" rows="3" style="width:100%;padding:11px;border:1px solid #dfe4ec;border-radius:9px;font:inherit;font-size:13px"></textarea>
           </div>
           <div style="margin-top:20px"><button type="submit" class="course-button">Submit Course Evaluation</button></div>
-          <div id="evaluationMessage" style="margin-top:12px;font-size:10px"></div>
+          <div id="evaluationMessage" style="margin-top:12px;font-size:13px"></div>
         </form>
       </div>`;
 }
@@ -3924,49 +3791,6 @@ async function setupEvaluation() {
 }
 
 // ==========================================
-// REVISION QUIZ (70% REQUIRED)
-// ==========================================
-
-async function setupRevisionQuiz() {
-    const data = await loadFinalAssessment();
-    if (!data || !data.questions?.length) {
-        lessonArea.innerHTML = `<div class="lesson-content"><div class="lesson-number">REVISION QUIZ</div><h2>Revision Quiz</h2><div class="lesson-placeholder"><h3>Revision questions are not available yet.</h3><p>Please ask the administrator to add questions to the course question bank.</p></div></div>`;
-        return;
-    }
-
-    const questions = data.questions;
-    const previousPass = isSectionCompleted("revision-quiz");
-    lessonArea.innerHTML = `<div class="lesson-content">
-      <div class="lesson-number">REVISION QUIZ</div>
-      <h2>Revision Quiz</h2>
-      <p style="font-size:11px;color:#68758a;line-height:1.7">Use this revision quiz to prepare for the Final Assessment. You must achieve <strong>70% or higher</strong> to continue.</p>
-      <div class="lesson-placeholder" style="background:#f8fafc"><strong>${questions.length} questions</strong><br><span style="font-size:10px;color:#8991a2">Pass mark: 70%</span></div>
-      <form id="revisionQuizForm" class="quiz-form">
-        ${questions.map((q,i)=>`<div class="quiz-question"><div class="quiz-question-number">Question ${i+1}</div><h4>${escapeHTML(q.question_text)}</h4><div class="quiz-options">${renderQuizOption(q,"A",q.option_a)}${renderQuizOption(q,"B",q.option_b)}${renderQuizOption(q,"C",q.option_c)}${renderQuizOption(q,"D",q.option_d)}</div></div>`).join("")}
-        <button type="submit" class="course-button" id="submitRevisionQuiz">${previousPass?"Retake Revision Quiz":"Submit Revision Quiz"}</button>
-        <div id="revisionQuizResult" class="quiz-result"></div>
-      </form></div>`;
-
-    document.getElementById("revisionQuizForm")?.addEventListener("submit", async e=>{
-        e.preventDefault();
-        let score=0, answered=0;
-        questions.forEach(q=>{
-            const selected=document.querySelector(`input[name="quiz-question-${q.id}"]:checked`);
-            if(selected){ answered++; if(String(selected.value).toUpperCase()===String(q.correct_answer||"").toUpperCase()) score += Number(q.marks || 1); }
-        });
-        const total=questions.reduce((sum,q)=>sum+Number(q.marks||1),0);
-        if(answered<questions.length){ document.getElementById("revisionQuizResult").innerHTML='<div class="quiz-failed"><p>Please answer all revision questions before submitting.</p></div>'; return; }
-        const percentage=total?Math.round((score/total)*100):0;
-        const passed=percentage>=70;
-        if(passed) markSectionComplete("revision-quiz");
-        document.getElementById("revisionQuizResult").innerHTML=passed
-          ? `<div class="quiz-success"><h3>Revision Quiz Passed!</h3><p>Your score: <strong>${percentage}%</strong></p><p>You can now proceed to the Final Assessment.</p></div>`
-          : `<div class="quiz-failed"><h3>Revision Quiz Not Passed</h3><p>Your score: <strong>${percentage}%</strong></p><p>You need 70% or higher. Please review the course material and <strong>retake the Revision Quiz</strong> before proceeding to the Final Assessment.</p></div>`;
-        updateNavigation(); updateProgress();
-    });
-}
-
-// ==========================================
 // OTHER SECTIONS
 // ==========================================
 
@@ -3984,20 +3808,6 @@ function renderOtherSection(section) {
 
     let message =
         "This course section is ready for development.";
-
-
-    if (
-        section.type ===
-        "revision-quiz"
-    ) {
-
-        icon =
-            "📝";
-
-        message =
-            "The question bank allows students to review and practise questions before completing the final assessment.";
-
-    }
 
 
     if (
@@ -4290,12 +4100,45 @@ async function showSection(index) {
             currentSection
         ];
 
-    // Required progression: Revision Quiz (70%) -> Final Assessment (60%).
-    // Do not allow navigation to bypass the revision requirement.
-    if (section.type === "final-assessment" && !isSectionCompleted("revision-quiz")) {
-        alert("Please pass the Revision Quiz with 70% or higher before taking the Final Assessment.");
-        const revisionIndex = sections.findIndex(item => item.id === "revision-quiz");
-        if (revisionIndex >= 0) return showSection(revisionIndex);
+    // Required progression: complete all learning modules and their required quizzes ->
+    // Final Assessment (50 random questions from the administrator's bank) ->
+    // Course Evaluation -> Certificate Package. Navigation cannot bypass stages.
+    if (section.type === "module") {
+        const moduleSections = sections.filter(item => item.type === "module");
+        const targetModulePosition = moduleSections.findIndex(item => item.id === section.id);
+        if (targetModulePosition > 0) {
+            const previousIncomplete = moduleSections.slice(0, targetModulePosition).find(item => !isSectionCompleted(item.id));
+            if (previousIncomplete) {
+                alert("Please complete the previous module and pass its quiz before opening this module.");
+                const previousIndex = sections.findIndex(item => item.id === previousIncomplete.id);
+                if (previousIndex >= 0) return showSection(previousIndex);
+                return;
+            }
+        }
+    }
+
+    if (section.type === "final-assessment") {
+        const moduleSections = sections.filter(item => item.type === "module");
+        const allModulesComplete = moduleSections.length > 0 && moduleSections.every(item => isSectionCompleted(item.id));
+        if (!allModulesComplete) {
+            alert("Please complete all learning modules and their required quizzes before taking the Final Assessment.");
+            const firstIncomplete = moduleSections.find(item => !isSectionCompleted(item.id));
+            if (firstIncomplete) return showSection(sections.findIndex(item => item.id === firstIncomplete.id));
+            return;
+        }
+    }
+
+    if (section.type === "evaluation" && !isSectionCompleted("final-assessment")) {
+        alert("Please pass the Final Assessment before completing the Course Evaluation.");
+        const finalIndex = sections.findIndex(item => item.id === "final-assessment");
+        if (finalIndex >= 0) return showSection(finalIndex);
+        return;
+    }
+
+    if (section.type === "certificate" && !isSectionCompleted("evaluation")) {
+        alert("Please complete the Course Evaluation before accessing the Certificate Package.");
+        const evaluationIndex = sections.findIndex(item => item.id === "evaluation");
+        if (evaluationIndex >= 0) return showSection(evaluationIndex);
         return;
     }
 
@@ -4352,6 +4195,7 @@ async function showSection(index) {
                 section.module
             );
 
+        initializeModuleContentPager();
 
         await attachModuleQuiz(
             section.module.id
@@ -4359,14 +4203,6 @@ async function showSection(index) {
 
     }
 
-
-    // ======================================
-    // REVISION QUIZ
-    // ======================================
-
-    else if (section.type === "revision-quiz") {
-        await setupRevisionQuiz();
-    }
 
     // ======================================
     // FINAL ASSESSMENT
@@ -4938,16 +4774,17 @@ async function loadCourse() {
         }
 
 
-        if (
-            !enrollmentResult.data
-        ) {
-
-            showError(
-                "You are not currently enrolled in this course."
-            );
-
-            return;
-
+        if (!enrollmentResult.data) {
+            const accessCourse = await supabase.from("courses").select("id,is_free,status,is_active").eq("id", courseId).maybeSingle();
+            if (accessCourse.error) throw accessCourse.error;
+            if (accessCourse.data?.is_free && String(accessCourse.data?.status || "").toLowerCase() === "published") {
+                const freeEnrollment = await supabase.from("enrollments").insert({student_id: currentUser.id, course_id: courseId, status: "active"}).select("id,course_id,status").single();
+                if (freeEnrollment.error) throw freeEnrollment.error;
+                enrollmentResult = freeEnrollment;
+            } else {
+                showError("You are not currently enrolled in this course.");
+                return;
+            }
         }
 
 
@@ -4973,7 +4810,10 @@ async function loadCourse() {
                     icon,
                     cover_url,
                     price,
-                    status
+                    status,
+                    is_free,
+                    is_active,
+                    free_completion_message
                 `)
 
                 .eq(
@@ -5000,11 +4840,15 @@ async function loadCourse() {
         if (!course) {
 
             showError(
-                "The course could not be found."
+                "The course could not be found or is currently unavailable."
             );
 
             return;
 
+        }
+        if (course.is_active === false) {
+            showError("This course is currently inactive while the Academy prepares its learning content. Please check back later.");
+            return;
         }
 
 
@@ -5092,6 +4936,14 @@ async function loadCourse() {
         // ======================================
 
         await showSection(0);
+        const requestedHash = String(window.location.hash || "").replace(/^#/, "").toLowerCase();
+        if (requestedHash === "assessments" || requestedHash === "final-assessment") {
+            const assessmentIndex = sections.findIndex(item => item.type === "final-assessment");
+            if (assessmentIndex >= 0) {
+                await showSection(assessmentIndex);
+                setTimeout(() => lessonArea?.scrollIntoView({behavior:"smooth", block:"start"}), 80);
+            }
+        }
 
 
         console.log(

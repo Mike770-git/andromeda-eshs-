@@ -419,8 +419,7 @@
 
     .learning-category {
 
-        font-size:
-            11px;
+        font-size:13px;
 
         color:
             rgba(255,255,255,.68);
@@ -456,8 +455,7 @@
         border-radius:
             10px;
 
-        font-size:
-            11px;
+        font-size:13px;
 
         font-weight:
             600;
@@ -508,8 +506,7 @@
         align-items:
             center;
 
-        font-size:
-            10px;
+        font-size:13px;
 
         margin-bottom:
             7px;
@@ -707,8 +704,7 @@
         display:
             block;
 
-        font-size:
-            9px;
+        font-size:13px;
 
         color:
             #929aaa;
@@ -756,8 +752,7 @@
         color:
             #697386;
 
-        font-size:
-            11px;
+        font-size:13px;
 
         font-weight:
             500;
@@ -923,8 +918,7 @@
         color:
             #9b7800;
 
-        font-size:
-            9px;
+        font-size:13px;
 
         font-weight:
             800;
@@ -1021,8 +1015,7 @@
         color:
             #697386;
 
-        font-size:
-            12px;
+        font-size:13px;
 
         line-height:
             1.8;
@@ -1143,8 +1136,7 @@
         color:
             #071D49;
 
-        font-size:
-            11px;
+        font-size:13px;
 
         font-weight:
             600;
@@ -1166,8 +1158,7 @@
         color:
             #929aaa;
 
-        font-size:
-            9px;
+        font-size:13px;
 
         margin-top:
             2px;
@@ -1211,8 +1202,7 @@
         border-radius:
             9px;
 
-        font-size:
-            11px;
+        font-size:13px;
 
         font-weight:
             600;
@@ -1270,8 +1260,7 @@
 
     .lesson-footer-note {
 
-        font-size:
-            10px;
+        font-size:13px;
 
         color:
             #9aa2b1;
@@ -1306,8 +1295,7 @@
         border-radius:
             10px;
 
-        font-size:
-            11px;
+        font-size:13px;
 
         font-weight:
             600;
@@ -1527,7 +1515,31 @@
         }
 
     }
-  </style>
+  
+
+    /* V17.3: keep student quiz radio circles centred on the A/B/C/D letter badges. */
+    .quiz-wrapper .quiz-option { align-items: flex-start !important; gap: 12px !important; }
+    .quiz-wrapper .quiz-option input[type="radio"] { position: static !important; opacity: 1 !important; display: inline-block !important; width: 13px !important; height: 13px !important; flex: 0 0 13px !important; margin: 11px 0 0 !important; pointer-events: auto !important; }
+    .quiz-wrapper .quiz-option .quiz-option-letter { display: inline-flex !important; flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; height: 36px !important; align-items: center !important; justify-content: center !important; margin: 0 !important; box-sizing: border-box !important; }
+    .quiz-wrapper .quiz-option .quiz-option-text { display: block !important; flex: 1 1 auto !important; min-width: 0 !important; }
+
+
+/* V18.2 portrait-width and student quiz consistency safeguards */
+html,body{max-width:100%;overflow-x:hidden}
+.learning-layout,.lesson-area,.lesson-content,.lesson-placeholder,.andromeda-content-theme,.learning-content-prose,.learning-content-pages,.learning-content-page{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.lesson-content img,.lesson-placeholder img,.andromeda-content-theme img,.learning-content-prose img{max-width:100%!important;height:auto!important}
+.andromeda-content-theme iframe,.lesson-content iframe,.lesson-placeholder iframe{max-width:100%!important}
+.andromeda-content-theme pre,.learning-content-prose pre,.lesson-content pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+.andromeda-content-theme table,.learning-content-prose table{width:100%;max-width:100%;table-layout:auto;overflow-wrap:anywhere}
+.quiz-wrapper,.quiz-question,.quiz-form,.quiz-options{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important}
+.quiz-wrapper .quiz-options,.quiz-wrapper.quiz-layout-horizontal .quiz-options,.quiz-options{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;grid-template-columns:minmax(0,1fr)!important}
+.quiz-wrapper .quiz-option,.quiz-options>.quiz-option,.quiz-options>label{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:flex-start!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;float:none!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.quiz-wrapper .quiz-option input[type=radio]{flex:0 0 13px!important;margin:11px 0 0!important}
+.quiz-wrapper .quiz-option .quiz-option-letter{display:inline-flex!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important;align-items:center!important;justify-content:center!important}
+.quiz-wrapper .quiz-option .quiz-option-text{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;white-space:normal!important}
+@media(max-width:800px){.learning-layout{grid-template-columns:minmax(0,1fr)!important;width:100%;padding-left:12px!important;padding-right:12px!important}.lesson-area{width:100%;min-width:0;padding:20px 16px!important}.lesson-content,.lesson-placeholder{width:100%;min-width:0}.quiz-wrapper .quiz-option{padding:12px!important;gap:10px!important}}
+@media(max-width:480px){.learning-layout{padding-left:8px!important;padding-right:8px!important}.lesson-area{padding:16px 12px!important;border-radius:12px}.lesson-placeholder{padding:14px!important}.lesson-content h2{font-size:clamp(19px,6vw,23px)!important}.quiz-wrapper .quiz-option{align-items:flex-start!important;padding:11px!important;gap:9px!important}.quiz-wrapper .quiz-option .quiz-option-letter{flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important}}
+</style>
  </head>
  <body>
   <!-- =========================================
@@ -1654,17 +1666,14 @@
       <button class="learning-nav-item" data-section="module-6" type="button">
        Module 6
       </button>
-      <button class="learning-nav-item" data-section="question-bank" type="button">
-       Revision Quiz
-      </button>
       <button class="learning-nav-item" data-section="final-assessment" type="button">
        Final Assessment
       </button>
-      <button class="learning-nav-item" data-section="certificate" type="button">
-       Certificate Package
-      </button>
       <button class="learning-nav-item" data-section="evaluation" type="button">
        Course Evaluation
+      </button>
+      <button class="learning-nav-item" data-section="certificate" type="button">
+       Certificate Package
       </button>
      </div>
     </aside>
@@ -1678,7 +1687,7 @@
   <!-- =========================================
      JAVASCRIPT
 ========================================= -->
-  <script src="js/learning.js" type="module">
+  <script src="js/learning.js?v=18.2" type="module">
   </script>
   <!-- =========================================
      HEADER BUTTON
@@ -1701,3 +1710,4 @@
  <script src="js/theme.js"></script>
 </body>
 </html>
+

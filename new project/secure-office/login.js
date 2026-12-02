@@ -12,34 +12,41 @@ function setMessage(text, success=false) {
 }
 
 async function existingAdminSession() {
-    const { data, error } = await supabase.auth.getSession();
-    if (error) throw error;
-    let session = data.session;
-    if (!session) return;
-    const expiresAt = Number(session.expires_at || 0);
-    if (expiresAt && expiresAt <= Math.floor(Date.now()/1000) + 60) {
-        const refreshed = await supabase.auth.refreshSession();
-        if (refreshed.error) return;
-        session = refreshed.data?.session || null;
+    try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        let session = data.session;
         if (!session) return;
-    }
-
-    const { data: profile, error: profileError } =
-        await supabase
-            .from("profiles")
-            .select("id, role")
-            .eq("id", session.user.id)
-            .maybeSingle();
-
-    if (profileError) throw profileError;
-
-    const role = String(profile?.role || "").toLowerCase().trim();
-    if (["admin", "administrator"].includes(role)) {
-        window.location.href = "admin.html";
+        const expiresAt = Number(session.expires_at || 0);
+        if (expiresAt && expiresAt <= Math.floor(Date.now()/1000) + 60) {
+            const refreshed = await supabase.auth.refreshSession();
+            if (refreshed.error) { await supabase.auth.signOut(); return; }
+            session = refreshed.data?.session || null;
+        }
+        if (!session) return;
+        const { data: profile, error: profileError } = await supabase.from("profiles").select("id, role").eq("id", session.user.id).maybeSingle();
+        if (profileError) throw profileError;
+        const role = String(profile?.role || "").toLowerCase().trim();
+        if (["admin", "administrator"].includes(role)) {
+            // If this browser tab has not completed the dedicated admin login,
+            // do not silently bypass the login form just because Supabase has a
+            // persisted session. Force a fresh administrator credential check.
+            if (sessionStorage.getItem("andromeda_admin_login_verified") === "1") {
+                window.location.replace("admin.html");
+            } else {
+                try { await supabase.auth.signOut(); } catch (_) {}
+                setMessage("Administrator security login required. Please sign in.");
+            }
+        } else if (sessionStorage.getItem("andromeda_admin_login_verified") === "1") {
+            sessionStorage.removeItem("andromeda_admin_login_verified");
+        }
+    } catch (error) {
+        console.warn("Existing admin session check:", error);
     }
 }
 
-existingAdminSession().catch(error => console.warn("Existing admin session check:", error));
+existingAdminSession();
+window.addEventListener("pageshow", event => { if (event.persisted) existingAdminSession(); });
 
 form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -72,6 +79,7 @@ form.addEventListener("submit", async event => {
             throw new Error("This account is not authorized to access the administrator dashboard.");
         }
 
+        sessionStorage.setItem("andromeda_admin_login_verified", "1");
         setMessage("Login successful. Opening dashboard...", true);
         window.location.href = "admin.html";
 

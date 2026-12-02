@@ -9,23 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/colors.css">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f7fb;font-family:Poppins,sans-serif;color:#071D49}.card{width:min(420px,92%);background:#fff;border-radius:18px;padding:34px;box-shadow:0 20px 60px rgba(7,29,73,.12);border:1px solid #e7ebf2}.logo{text-align:center;margin-bottom:18px}.logo img{width:72px;height:72px;object-fit:contain}.eyebrow{text-align:center;color:#D4AF37;font-size:9px;font-weight:800;letter-spacing:1.5px}.title{text-align:center;margin:6px 0;font-size:24px}.sub{text-align:center;color:#8991a2;font-size:11px;margin-bottom:25px}.group{margin-bottom:16px}.group label{display:block;font-size:10px;font-weight:600;margin-bottom:7px}.group input{width:100%;padding:12px 13px;border:1px solid #dfe4ec;border-radius:9px;outline:none;font:inherit;font-size:11px}.group input:focus{border-color:#071D49;box-shadow:0 0 0 3px rgba(7,29,73,.08)}button{width:100%;border:0;border-radius:9px;background:#071D49;color:#fff;padding:13px;font:600 11px Poppins,sans-serif;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}.message{min-height:18px;margin:12px 0;text-align:center;font-size:10px;color:#b13f3f}.note{text-align:center;color:#8991a2;font-size:9px;margin-top:18px;line-height:1.6}
-.back-to-website{position:fixed;top:18px;left:20px;z-index:10;text-decoration:none;color:rgba(255,255,255,.82);font:700 10px Poppins,sans-serif;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:8px 11px;border-radius:9px;backdrop-filter:blur(10px)}.back-to-website:hover{color:#fff;background:rgba(255,255,255,.14)}</style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f7fb;font-family:Poppins,sans-serif;color:#071D49}.card{width:min(420px,92%);background:#fff;border-radius:18px;padding:34px;box-shadow:0 20px 60px rgba(7,29,73,.12);border:1px solid #e7ebf2}.logo{text-align:center;margin-bottom:18px}.logo img{width:72px;height:72px;object-fit:contain}.eyebrow{text-align:center;color:#D4AF37;font-size:13px;font-weight:800;letter-spacing:1.5px}.title{text-align:center;margin:6px 0;font-size:24px}.sub{text-align:center;color:#8991a2;font-size:13px;margin-bottom:25px}.group{margin-bottom:16px}.group label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}.group input{width:100%;padding:12px 13px;border:1px solid #dfe4ec;border-radius:9px;outline:none;font:inherit;font-size:13px}.group input:focus{border-color:#071D49;box-shadow:0 0 0 3px rgba(7,29,73,.08)}button{width:100%;border:0;border-radius:9px;background:#071D49;color:#fff;padding:13px;font:600 13px Poppins,sans-serif;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}.message{min-height:18px;margin:12px 0;text-align:center;font-size:13px;color:#b13f3f}.note{text-align:center;color:#8991a2;font-size:13px;margin-top:18px;line-height:1.6}
+.back-to-website{position:fixed;top:18px;left:20px;z-index:10;text-decoration:none;color:rgba(255,255,255,.82);font:700 13px Poppins,sans-serif;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:8px 11px;border-radius:9px;backdrop-filter:blur(10px)}.back-to-website:hover{color:#fff;background:rgba(255,255,255,.14)}</style>
 </head>
 <body>
 <a class="back-to-website" href="../index.html" aria-label="Back to website">← Website</a>
 <div class="card">
 <div class="logo"><img src="../logos/academy-logo.png" alt="ANDROMEDA ESHS Academy"></div>
-<div class="eyebrow">ADMINISTRATION</div>
-<h1 class="title">Academy Admin Login</h1>
-<p class="sub">Sign in with an authorized administrator account.</p>
+<div class="eyebrow">SECURE ADMINISTRATION</div>
+<h1 class="title">Administrator Security Login</h1>
+<p class="sub">Enter your authorized administrator credentials to access the secure dashboard.</p>
 <form id="adminLoginForm">
 <div class="group"><label for="adminEmail">Email Address</label><input id="adminEmail" type="email" autocomplete="username" required></div>
 <div class="group"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
 <div id="adminLoginMessage" class="message"></div>
-<div style="display:flex;gap:6px"><input id="showAdminPassword" type="checkbox" style="width:auto"><label for="showAdminPassword" style="font-size:9px;color:#8991a2">Show password</label></div><br><button id="adminLoginBtn" type="submit">Sign In</button>
+<div style="display:flex;gap:6px"><input id="showAdminPassword" type="checkbox" style="width:auto"><label for="showAdminPassword" style="font-size:13px;color:#8991a2">Show password</label></div><br><button id="adminLoginBtn" type="submit">Sign In</button>
 </form>
-<p class="note">Administrator access is restricted to accounts whose profile role is set to admin or administrator.</p>
+<p class="note">🔒 Secure access — only accounts with an <strong>admin</strong> or <strong>administrator</strong> role can enter the dashboard.</p>
 </div>
 <script type="module" src="login.js"></script>
 <script>document.getElementById("showAdminPassword")?.addEventListener("change",e=>document.getElementById("adminPassword").type=e.target.checked?"text":"password");</script></body>
