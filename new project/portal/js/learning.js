@@ -2042,7 +2042,7 @@ async function loadFinalAssessment() {
                     null
                 )
 
-                .maybeSingle();
+                .order("created_at", { ascending: false }).limit(1).maybeSingle();
 
 
         if (assessmentResult.error) {
