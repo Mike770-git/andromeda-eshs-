@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Your Email | ANDROMEDA ESHS ACADEMY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/colors.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top right, #173e78, #071d49 45%, #04132f);
+            font-family: Poppins, Arial, sans-serif;
+        }
+
+        .verify-container {
+            width: min(440px, 100%);
+            background: white;
+            padding: 34px;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0,0,0,.25);
+            text-align: center;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .eyebrow {
+            margin-top: 12px;
+            color: #9b7b17;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        h1 {
+            color: #071d49;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .description {
+            color: #8991a2;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-top: 18px;
+        }
+
+        label {
+            display: block;
+            color: #071d49;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfe5ee;
+            border-radius: 9px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212,175,55,.12);
+        }
+
+        #email {
+            font-size: 13px;
+        }
+
+        #token {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 9px;
+            color: #071d49;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            border: 0;
+            border-radius: 9px;
+            background: #071d49;
+            color: white;
+            font: 800 13px Poppins;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .primary-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .resend-btn {
+            border: 0;
+            background: transparent;
+            color: #9b7b17;
+            font: 700 13px Poppins;
+            cursor: pointer;
+            margin-top: 17px;
+        }
+
+        .resend-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .message {
+            min-height: 22px;
+            margin-top: 15px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 17px;
+            text-decoration: none;
+            color: #071d49;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media(max-width:480px) {
+            .verify-container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="verify-container">
+
+        <img
+            src="../logos/academy-logo.png"
+            alt="ANDROMEDA ESHS"
+            class="logo"
+        >
+
+        <div class="eyebrow">
+            STUDENT ACCOUNT SECURITY
+        </div>
+
+        <h1>Verify Your Email</h1>
+
+        <p class="description">
+            We've sent an eight-digit verification code to your email address.
+            Enter the code below to activate your ANDROMEDA ESHS student account.
+        </p>
+
+        <form id="verificationForm">
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    id="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="Enter your registered email"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="token">
+                    Eight-Digit Verification Code
+                </label>
+
+                <input
+                    id="token"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="8"
+                    pattern="[0-9]{8}"
+                    placeholder="00000000"
+                    required
+                >
+
+            </div>
+
+            <button
+                class="primary-btn"
+                id="verifyBtn"
+                type="submit"
+            >
+                Verify Email Address
+            </button>
+
+        </form>
+
+        <button
+            class="resend-btn"
+            id="resendBtn"
+            type="button"
+        >
+            Resend Verification Code
+        </button>
+
+        <p
+            class="message"
+            id="message"
+            aria-live="polite"
+        ></p>
+
+        <a href="login.html" class="back-link">
+            Back to Student Login
+        </a>
+
+    </main>
+
+
+    <script type="module">
+
+        import { supabase } from "./js/supabase/supabase.js";
+
+
+        // =====================================
+        // PAGE ELEMENTS
+        // =====================================
+
+        const emailInput =
+            document.getElementById("email");
+
+        const tokenInput =
+            document.getElementById("token");
+
+        const form =
+            document.getElementById("verificationForm");
+
+        const verifyBtn =
+            document.getElementById("verifyBtn");
+
+        const resendBtn =
+            document.getElementById("resendBtn");
+
+        const message =
+            document.getElementById("message");
+
+
+        // =====================================
+        // INITIAL EMAIL FROM REGISTRATION
+        // =====================================
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const registeredEmail =
+            params.get("email");
+
+        if (registeredEmail) {
+            emailInput.value = registeredEmail.trim();
+        }
+
+
+        // =====================================
+        // MESSAGE DISPLAY
+        // =====================================
+
+        function showMessage(text, success = false) {
+
+            message.textContent = text;
+
+            message.style.color =
+                success ? "#28764b" : "#b13f3f";
+
+        }
+
+
+        // =====================================
+        // OTP INPUT
+        // =====================================
+
+        tokenInput.addEventListener("input", () => {
+
+            tokenInput.value =
+                tokenInput.value.replace(/\D/g, "").slice(0, 8);
+
+        });
+
+
+        // =====================================
+        // VERIFY EMAIL OTP
+        // =====================================
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const emailAddress =
+                emailInput.value.trim().toLowerCase();
+
+            const token =
+                tokenInput.value.trim();
+
+            if (!emailAddress) {
+                showMessage("Please enter your email address.");
+                return;
+            }
+
+            if (!/^\d{8}$/.test(token)) {
+                showMessage("Please enter a valid eight-digit code.");
+                tokenInput.focus();
+                return;
+            }
+
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = "Verifying...";
+
+            showMessage("Checking your verification code...", true);
+
+            try {
+
+                const { data, error } =
+                    await supabase.auth.verifyOtp({
+
+                        email: emailAddress,
+
+                        token: token,
+
+                        type: "signup"
+
+                    });
+
+                if (error) {
+                    throw error;
+                }
+
+                if (!data.user || !data.session) {
+                    throw new Error(
+                        "Email verification succeeded, but no active session was returned. Please try logging in."
+                    );
+                }
+
+                showMessage(
+                    "Your email has been verified successfully! Redirecting to login...",
+                    true
+                );
+
+                verifyBtn.textContent = "Email Verified";
+
+                setTimeout(() => {
+
+                    window.location.replace("login.html");
+
+                }, 1800);
+
+            }
+
+            catch (error) {
+
+                console.error("Email OTP verification error:", error);
+
+                showMessage(
+                    error.message || "Verification failed. Check your code and try again."
+                );
+
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = "Verify Email Address";
+
+            }
+
+        });
+
+
+        // =====================================
+        // RESEND SIGNUP OTP
+        // =====================================
+
+        let resendTimer = null;
+
+        function startResendCooldown(seconds = 60) {
+
+            clearInterval(resendTimer);
+
+            let remaining = seconds;
+
+            resendBtn.disabled = true;
+
+            resendBtn.textContent =
+                `Resend Code (${remaining}s)`;
+
+            resendTimer = setInterval(() => {
+
+                remaining--;
+
+                if (remaining <= 0) {
+
+                    clearInterval(resendTimer);
+
+                    resendBtn.disabled = false;
+
+                    resendBtn.textContent =
+                        "Resend Verification Code";
+
+                    return;
+                }
+
+                resendBtn.textContent =
+                    `Resend Code (${remaining}s)`;
+
+            }, 1000);
+
+        }
+
+
+        resendBtn.addEventListener("click", async () => {
+
+            const emailAddress =
+                emailInput.value.trim().toLowerCase();
+
+            if (!emailAddress) {
+
+                showMessage("Enter your registered email address first.");
+
+                emailInput.focus();
+
+                return;
+
+            }
+
+            resendBtn.disabled = true;
+            resendBtn.textContent = "Sending...";
+
+            showMessage("Requesting another verification code...", true);
+
+            try {
+
+                const { error } =
+                    await supabase.auth.resend({
+
+                        type: "signup",
+
+                        email: emailAddress
+
+                    });
+
+                if (error) {
+                    throw error;
+                }
+
+                showMessage(
+                    "A new verification code has been requested. Check your inbox and spam folder.",
+                    true
+                );
+
+                tokenInput.value = "";
+
+                startResendCooldown(60);
+
+            }
+
+            catch (error) {
+
+                console.error("Resend OTP error:", error);
+
+                showMessage(
+                    error.message || "Could not resend the verification code. Please try again later."
+                );
+
+                resendBtn.disabled = false;
+
+                resendBtn.textContent =
+                    "Resend Verification Code";
+
+            }
+
+        });
+
+
+    </script>
+
+    <script src="js/theme.js"></script>
+
+</body>
+</html>
