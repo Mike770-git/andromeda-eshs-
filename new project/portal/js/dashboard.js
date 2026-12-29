@@ -989,9 +989,11 @@ async function loadDashboard() {
 
         console.log("Student profile:", profile);
 
-        displayStudent(profile);
-        await loadCourses(user.id);
+// Authentication and student role have been validated.
+document.documentElement.classList.remove("dashboard-auth-pending");
 
+displayStudent(profile);
+await loadCourses(user.id);
     } catch (error) {
 
         console.error("Error loading dashboard:", error);
