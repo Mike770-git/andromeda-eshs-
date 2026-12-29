@@ -980,7 +980,7 @@ async function loadDashboard() {
         if (!profile) {
             throw new Error("Your student profile could not be found.");
         }
-        const role = String(profile.role || "student").toLowerCase().trim();
+        const role = String(profile.role || "").toLowerCase().trim();
         if (!["student", "super_student"].includes(role)) {
             await supabase.auth.signOut();
             window.location.replace("login.html");
