@@ -11198,8 +11198,7 @@ async function loadCertificatesManager() {
                     if(course.error) throw course.error;
                     if(!course.data) throw new Error("Course record not found.");
                     const finalCert=await generateAndStoreCertificatePdf(cr.data,course.data);
-                    await sendCertificateEmail(finalCert);
-                    alert("Certificate PDF generated successfully.");
+alert("Certificate PDF generated successfully. Use Email Certificate to send or resend it.");
                     await loadCertificatesManager();
                 }catch(e){alert("Certificate PDF could not be generated.\n\n"+(e.message||e));button.disabled=false;button.textContent="Generate PDF";}
             });
@@ -11213,7 +11212,7 @@ async function loadCertificatesManager() {
                 const course=await supabase.from("courses").select("*").eq("id",cr.data.course_id).maybeSingle(); if(course.error)throw course.error; if(!course.data)throw new Error("Course record not found.");
                 let cert=cr.data; if(!cert.certificate_file_url) cert=await generateAndStoreCertificatePdf(cert,course.data);
                 const sent=await sendCertificateEmail(cert);
-                if(!sent) throw new Error("The email service did not confirm acceptance. If this is the first time this destination email is used, check FormSubmit's activation email for that address.");
+               if(!sent) throw new Error("Resend could not confirm acceptance. Please check the certificate details and email service configuration, then try again.");
                 alert("Certificate email accepted for delivery to " + cert.student_email + ".");
             }catch(e){alert("Certificate email could not be confirmed.\n\n"+(e.message||e));}
             finally{button.disabled=false;button.textContent=old;}
@@ -12174,18 +12173,50 @@ async function submitFormSubmitEmail(recipient, payload) {
     }
 }
 
+
 async function sendCertificateEmail(certificate) {
-    const email = String(certificate?.student_email || "").trim();
-    if (!email || !certificate?.certificate_file_url) return false;
-    const sent = await submitFormSubmitEmail(email, {
-        _subject: `ANDROMEDA ESHS Certificate — ${certificate.course_name || "Course"}`,
-        name: certificate.student_name || "Student",
-        email,
-        message: `Congratulations ${certificate.student_name || "Student"}. Your certificate for ${certificate.course_name || "the course"} has been issued.\n\nIssue Date: ${certificate.issue_date ? new Date(certificate.issue_date).toLocaleDateString() : new Date().toLocaleDateString()}\n\nDownload your official certificate PDF: ${certificate.certificate_file_url}`
-    });
-    if (!sent) console.warn("Certificate email could not be sent through FormSubmit.");
-    return sent;
+    const certificateId = String(certificate?.id || "").trim();
+
+    if (!certificateId) {
+        console.warn("Certificate ID is missing.");
+        return false;
+    }
+
+    try {
+        const { data, error } = await supabase.functions.invoke(
+            "send-certificate-email",
+            {
+                body: {
+                    certificateId: certificateId
+                }
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data || !data.success) {
+            throw new Error(
+                data?.error || "Resend could not accept the email."
+            );
+        }
+
+        console.log(
+            "Certificate email accepted by Resend:",
+            data.emailId
+        );
+
+        return true;
+
+    } catch (error) {
+        console.error(
+            "Certificate email failed:",
+            error
+        );
+
+        return false;
+    }
 }
+
 
 // ==========================================
 // ISSUE CERTIFICATE

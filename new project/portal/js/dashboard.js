@@ -1102,13 +1102,22 @@ notificationBtn?.addEventListener("click", openStudentNotifications);
 document.querySelectorAll(".nav-link[data-nav]").forEach(link => {
     link.addEventListener("click", async event => {
         const destination = link.dataset.nav;
-        document.querySelectorAll(".nav-link[data-nav]").forEach(item => item.classList.remove("active"));
+
+        document.querySelectorAll(".nav-link[data-nav]").forEach(item => {
+            item.classList.remove("active");
+        });
+
         link.classList.add("active");
-        if (window.innerWidth <= 800) setStudentMenu(false);
+
+        if (window.innerWidth <= 800) {
+            setStudentMenu(false);
+        }
 
         if (destination === "profile" || destination === "settings") {
             event.preventDefault();
-            window.location.href = destination === "settings" ? "profile.html#settings" : "profile.html";
+            window.location.href = destination === "settings"
+                ? "profile.html#settings"
+                : "profile.html";
             return;
         }
 
@@ -1118,34 +1127,22 @@ document.querySelectorAll(".nav-link[data-nav]").forEach(link => {
             return;
         }
 
-        if (destination === "courses" || destination === "assessments") {
+        if (destination === "courses") {
             event.preventDefault();
-            try {
-                const session = await getValidStudentSession();
-                const userId = session?.user?.id;
-                if (!userId) { window.location.href = "login.html"; return; }
-                let { data, error } = await supabase.from("enrollments").select("course_id").eq("student_id", userId).eq("status", "active").order("enrolled_at", {ascending:false}).limit(1);
-                if (error) throw error;
-                let courseId = data?.[0]?.course_id;
-                if (!courseId) {
-                    const approved = await supabase.from("payments").select("course_id,created_at").eq("student_id", userId).eq("status", "approved").order("created_at", {ascending:false}).limit(1);
-                    if (!approved.error && approved.data?.[0]?.course_id) {
-                        courseId = approved.data[0].course_id;
-                        const existing = await supabase.from("enrollments").select("id").eq("student_id",userId).eq("course_id",courseId).maybeSingle();
-                        if (existing.data?.id) await supabase.from("enrollments").update({status:"active"}).eq("id",existing.data.id);
-                        else await supabase.from("enrollments").insert({student_id:userId,course_id:courseId,status:"active"});
-                    }
-                }
-                if (!courseId) { showDashboardToast("You are not enrolled in an active course yet. Open Payments to submit your payment."); return; }
-                window.location.href = `course.html?id=${encodeURIComponent(courseId)}`;
-            } catch (error) {
-                console.error("Navigation error:", error);
-                showDashboardToast("We could not open your course. Please try again.");
+
+            const coursesSection = document.getElementById("coursesContainer");
+
+            if (coursesSection) {
+                coursesSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
             }
+
+            return;
         }
     });
 });
-
 // Revalidate the student session when the browser restores this page.
 window.addEventListener("pageshow", async event => {
     if (!event.persisted) return;
