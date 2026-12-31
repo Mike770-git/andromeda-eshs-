@@ -1455,6 +1455,122 @@ body.admin-menu-open{overflow:hidden!important}
 }
 </style>
 
+
+
+
+<style id="v161MobileModalSafety">
+/* V16.1: modal close controls remain visible and tappable on every viewport. */
+.course-close-btn{position:relative;z-index:20;flex:0 0 38px;min-width:38px;min-height:38px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;}
+#closeStudentsManager,#closeAdminSettings{position:sticky!important;top:0;z-index:30;flex:0 0 38px;min-width:38px!important;min-height:38px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;}
+@media(max-width:650px){
+  .course-modal{padding:8px!important;align-items:flex-start!important;}
+  .course-modal-card{width:100%!important;max-width:100%!important;max-height:calc(100vh - 16px)!important;margin:0!important;overflow:auto!important;}
+  .course-modal-header{position:sticky!important;top:0!important;z-index:25!important;min-height:82px!important;padding:18px 16px!important;}
+  .course-modal-header>div:first-child{min-width:0!important;padding-right:8px!important;}
+  .course-close-btn{position:sticky!important;top:0!important;background:#17356b!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 2px 8px rgba(0,0,0,.16)!important;}
+  .management-modal-body{overflow:visible!important;}
+  #closeStudentsManager,#closeAdminSettings{background:#eef2f9!important;box-shadow:0 2px 8px rgba(7,29,73,.12)!important;}
+}
+@media(max-width:420px){
+  .course-modal-header{padding:14px 12px!important;}
+  .course-modal-header h2{font-size:18px!important;}
+  .course-modal-header p{font-size:12px!important;}
+  .course-close-btn{width:40px!important;height:40px!important;min-width:40px!important;}
+}
+</style>
+<style id="v168VerticalOptionsFix">
+/* Admin question editor: A, B, C and D are always separate full-width rows. */
+.managed-question > div:has(> .managed-option-a) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+}
+.managed-question .managed-option-a,
+.managed-question .managed-option-b,
+.managed-question .managed-option-c,
+.managed-question .managed-option-d {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+.management-modal.preview-mode .quiz-options,
+.management-modal.preview-mode .quiz-wrapper .quiz-options {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+.management-modal.preview-mode .quiz-option {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+</style>
+<style id="v168AdminAllChoiceRows">
+.managed-q-row .mq-a,.managed-q-row .mq-b,.managed-q-row .mq-c,.managed-q-row .mq-d,
+.course-module .option-a,.course-module .option-b,.course-module .option-c,.course-module .option-d {
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+.managed-q-row > div:has(.mq-a),.course-module .module-question-options {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+}
+</style>
+<style id="v162UniversalModalClose">
+/* V16.2: universal admin popup close control */
+#universalManagementClose {
+  position: fixed !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 100000 !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 12px !important;
+  background: #071D49 !important;
+  color: #fff !important;
+  font: 700 30px/1 Arial,sans-serif !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25) !important;
+  cursor: pointer !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+#universalManagementClose:hover {
+  background: #0b2c6b !important;
+}
+
+@media (max-width: 650px) {
+  #universalManagementClose {
+    top: 10px !important;
+    right: 10px !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    font-size: 29px !important;
+  }
+}
+</style>
+
+<style id="v171AdminModalStackingFix">
+/* Keep admin popups and their close controls above the sticky mobile topbar. */
+.course-modal {
+  z-index: 3000 !important;
+}
+#universalManagementClose {
+  z-index: 3001 !important;
+}
+</style>
+
 </head>
  <body>
   <!-- =====================================
@@ -1833,114 +1949,3 @@ body.admin-menu-open{overflow:hidden!important}
   </script>
  </body>
 </html>
-
-<style id="v161MobileModalSafety">
-/* V16.1: modal close controls remain visible and tappable on every viewport. */
-.course-close-btn{position:relative;z-index:20;flex:0 0 38px;min-width:38px;min-height:38px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;}
-#closeStudentsManager,#closeAdminSettings{position:sticky!important;top:0;z-index:30;flex:0 0 38px;min-width:38px!important;min-height:38px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;}
-@media(max-width:650px){
-  .course-modal{padding:8px!important;align-items:flex-start!important;}
-  .course-modal-card{width:100%!important;max-width:100%!important;max-height:calc(100vh - 16px)!important;margin:0!important;overflow:auto!important;}
-  .course-modal-header{position:sticky!important;top:0!important;z-index:25!important;min-height:82px!important;padding:18px 16px!important;}
-  .course-modal-header>div:first-child{min-width:0!important;padding-right:8px!important;}
-  .course-close-btn{position:sticky!important;top:0!important;background:#17356b!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 2px 8px rgba(0,0,0,.16)!important;}
-  .management-modal-body{overflow:visible!important;}
-  #closeStudentsManager,#closeAdminSettings{background:#eef2f9!important;box-shadow:0 2px 8px rgba(7,29,73,.12)!important;}
-}
-@media(max-width:420px){
-  .course-modal-header{padding:14px 12px!important;}
-  .course-modal-header h2{font-size:18px!important;}
-  .course-modal-header p{font-size:12px!important;}
-  .course-close-btn{width:40px!important;height:40px!important;min-width:40px!important;}
-}
-</style>
-
-<style id="v162UniversalModalClose">
-/* V16.2 — universal popup close control. It is deliberately outside the
-   replaceable modal body so every admin popup has a visible X on phones. */
-#universalManagementClose{
-  position:fixed!important;
-  top:14px!important;
-  right:14px!important;
-  z-index:100000!important;
-  width:46px!important;
-  height:46px!important;
-  min-width:46px!important;
-  min-height:46px!important;
-  display:grid!important;
-  place-items:center!important;
-  padding:0!important;
-  margin:0!important;
-  border:1px solid rgba(255,255,255,.55)!important;
-  border-radius:12px!important;
-  background:#071D49!important;
-  color:#fff!important;
-  font:700 30px/1 Arial,sans-serif!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.25)!important;
-  cursor:pointer!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
-  touch-action:manipulation!important;
-}
-#universalManagementClose:hover{background:#0b2c6b!important;transform:translateY(-1px)}
-@media(max-width:650px){
-  #universalManagementClose{top:10px!important;right:10px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;font-size:29px!important}
-  .course-modal.show #universalManagementClose{display:grid!important}
-}
-</style>
-
-<style id="v162UniversalModalClose">
-/* V16.2 — universal admin popup close control. */
-#universalManagementClose{
-  position:fixed!important;top:14px!important;right:14px!important;z-index:100000!important;
-  width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
-  display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
-  border:1px solid rgba(255,255,255,.55)!important;border-radius:12px!important;
-  background:#071D49!important;color:#fff!important;font:700 30px/1 Arial,sans-serif!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.25)!important;cursor:pointer!important;
-  visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;
-}
-#universalManagementClose:hover{background:#0b2c6b!important;transform:translateY(-1px)}
-@media(max-width:650px){#universalManagementClose{top:10px!important;right:10px!important;width:46px!important;height:46px!important;font-size:29px!important}}
-</style>
-
-<style id="v168VerticalOptionsFix">
-/* Admin question editor: A, B, C and D are always separate full-width rows. */
-.managed-question > div:has(> .managed-option-a) {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 10px !important;
-}
-.managed-question .managed-option-a,
-.managed-question .managed-option-b,
-.managed-question .managed-option-c,
-.managed-question .managed-option-d {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-}
-.management-modal.preview-mode .quiz-options,
-.management-modal.preview-mode .quiz-wrapper .quiz-options {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
-}
-.management-modal.preview-mode .quiz-option {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-}
-</style>
-
-<style id="v168AdminAllChoiceRows">
-.managed-q-row .mq-a,.managed-q-row .mq-b,.managed-q-row .mq-c,.managed-q-row .mq-d,
-.course-module .option-a,.course-module .option-b,.course-module .option-c,.course-module .option-d {
-  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
-}
-.managed-q-row > div:has(.mq-a),.course-module .module-question-options {
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
-}
-</style>
