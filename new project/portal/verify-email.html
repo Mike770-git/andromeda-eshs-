@@ -354,42 +354,50 @@
 
             try {
 
-                const { data, error } =
-                    await supabase.auth.verifyOtp({
+               const { data, error } =
+    await supabase.auth.verifyOtp({
 
-                        email: emailAddress,
+        email: emailAddress,
 
-                        token: token,
+        token: token,
 
-                        type: "signup"
+        type: "signup"
 
-                    });
+    });
 
-                if (error) {
-                    throw error;
-                }
+if (error) {
+    throw error;
+}
 
-                if (!data.user || !data.session) {
-                    throw new Error(
-                        "Email verification succeeded, but no active session was returned. Please try logging in."
-                    );
-                }
+if (!data.user || !data.session) {
+    throw new Error(
+        "Email verification succeeded, but no active session was returned. Please try logging in."
+    );
+}
 
-                showMessage(
-                    "Your email has been verified successfully! Redirecting to login...",
-                    true
-                );
+// Sign out immediately after verification.
+// The student must enter their password manually.
+const { error: signOutError } =
+    await supabase.auth.signOut({ scope: "local" });
 
-                verifyBtn.textContent = "Email Verified";
+if (signOutError) {
+    throw signOutError;
+}
 
-                setTimeout(() => {
+showMessage(
+    "Your email has been verified successfully! Please log in using your password.",
+    true
+);
 
-                    window.location.replace("login.html");
+verifyBtn.textContent = "Email Verified";
 
-                }, 1800);
+setTimeout(() => {
 
-            }
+    window.location.replace("login.html");
 
+}, 1800);
+
+}
             catch (error) {
 
                 console.error("Email OTP verification error:", error);
